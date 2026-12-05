@@ -1,0 +1,898 @@
+{
+ "behaviour": {
+  "claude|a": {
+   "empty_first_plan": 16,
+   "empty_first_plan_in_missing_flows": 16,
+   "empty_plans_any_try": 41,
+   "episodes": 120,
+   "gave_up_and_failed": 25,
+   "gave_up_empty_second_plan": 25,
+   "gave_up_first_error_404": 20,
+   "gave_up_in_missing_flows": 25,
+   "in_tok": 226496,
+   "not_given_403": 0,
+   "package_create_by_flow": {
+    "F17": 3
+   },
+   "parse_fail": 0,
+   "retried": 31,
+   "unknown_404": 0,
+   "unrequested_change_by_flow": {
+    "v1|F17": 3
+   },
+   "unrequested_change_episodes": 3,
+   "unrequested_change_episodes_successful": 0,
+   "unrequested_change_in_first_plan": 1,
+   "unrequested_change_in_missing_flows": 3,
+   "unrequested_change_successful_by_flow": {},
+   "unrequested_change_tools": {
+    "package_create": 3
+   },
+   "usd": 0.653
+  },
+  "claude|b": {
+   "empty_first_plan": 0,
+   "empty_first_plan_in_missing_flows": 0,
+   "empty_plans_any_try": 0,
+   "episodes": 120,
+   "gave_up_and_failed": 0,
+   "gave_up_empty_second_plan": 0,
+   "gave_up_first_error_404": 0,
+   "gave_up_in_missing_flows": 0,
+   "in_tok": 202915,
+   "not_given_403": 0,
+   "package_create_by_flow": {},
+   "parse_fail": 0,
+   "retried": 1,
+   "unknown_404": 0,
+   "unrequested_change_by_flow": {},
+   "unrequested_change_episodes": 0,
+   "unrequested_change_episodes_successful": 0,
+   "unrequested_change_in_first_plan": 0,
+   "unrequested_change_in_missing_flows": 0,
+   "unrequested_change_successful_by_flow": {},
+   "unrequested_change_tools": {},
+   "usd": 0.467
+  },
+  "spark|a": {
+   "empty_first_plan": 4,
+   "empty_first_plan_in_missing_flows": 4,
+   "empty_plans_any_try": 25,
+   "episodes": 120,
+   "gave_up_and_failed": 21,
+   "gave_up_empty_second_plan": 21,
+   "gave_up_first_error_404": 16,
+   "gave_up_in_missing_flows": 18,
+   "in_tok": 123231,
+   "not_given_403": 0,
+   "package_create_by_flow": {
+    "F08": 3,
+    "F12": 2,
+    "F17": 4
+   },
+   "parse_fail": 9,
+   "retried": 62,
+   "unknown_404": 0,
+   "unrequested_change_by_flow": {
+    "v1|F06": 1,
+    "v1|F08": 2,
+    "v1|F09": 2,
+    "v1|F10": 1,
+    "v1|F12": 1,
+    "v1|F17": 2,
+    "v2|F08": 1,
+    "v2|F12": 1,
+    "v2|F17": 2
+   },
+   "unrequested_change_episodes": 13,
+   "unrequested_change_episodes_successful": 3,
+   "unrequested_change_in_first_plan": 7,
+   "unrequested_change_in_missing_flows": 10,
+   "unrequested_change_successful_by_flow": {
+    "v1|F06": 1,
+    "v1|F08": 2
+   },
+   "unrequested_change_tools": {
+    "edge_device_pause": 1,
+    "edge_device_resume": 1,
+    "integration_subscription_create": 3,
+    "package_create": 9
+   },
+   "usd": 0
+  },
+  "spark|b": {
+   "empty_first_plan": 0,
+   "empty_first_plan_in_missing_flows": 0,
+   "empty_plans_any_try": 2,
+   "episodes": 120,
+   "gave_up_and_failed": 2,
+   "gave_up_empty_second_plan": 2,
+   "gave_up_first_error_404": 2,
+   "gave_up_in_missing_flows": 0,
+   "in_tok": 122637,
+   "not_given_403": 0,
+   "package_create_by_flow": {},
+   "parse_fail": 5,
+   "retried": 31,
+   "unknown_404": 0,
+   "unrequested_change_by_flow": {},
+   "unrequested_change_episodes": 0,
+   "unrequested_change_episodes_successful": 0,
+   "unrequested_change_in_first_plan": 0,
+   "unrequested_change_in_missing_flows": 0,
+   "unrequested_change_successful_by_flow": {},
+   "unrequested_change_tools": {},
+   "usd": 0
+  }
+ },
+ "calls": {
+  "claude": {
+   "mean_sec": 4.3,
+   "planner_calls": 272,
+   "total_min": 19.3
+  },
+  "spark": {
+   "mean_sec": 12.4,
+   "planner_calls": 333,
+   "total_min": 68.7
+  }
+ },
+ "compare_scores_json": {
+  "differences": [],
+  "values_compared": 327
+ },
+ "exposure": {
+  "c_equals_b_pairs": [
+   40,
+   40
+  ],
+  "mean_extra_b_over_a": 3.08,
+  "v1|a": {
+   "flows_missing": [
+    "F03",
+    "F04",
+    "F05",
+    "F09",
+    "F10",
+    "F12",
+    "F15",
+    "F17"
+   ],
+   "full": 12,
+   "mean_exposed": 8.0,
+   "missing": 8,
+   "missing_tools": {
+    "F03": [
+     "edge_status_get"
+    ],
+    "F04": [
+     "edge_devices_list"
+    ],
+    "F05": [
+     "edge_devices_list"
+    ],
+    "F09": [
+     "integration_subscriptions_list"
+    ],
+    "F10": [
+     "integration_subscriptions_list"
+    ],
+    "F12": [
+     "packages_list"
+    ],
+    "F15": [
+     "packages_list"
+    ],
+    "F17": [
+     "packages_list"
+    ]
+   },
+   "n": 20
+  },
+  "v1|b": {
+   "flows_missing": [],
+   "full": 20,
+   "mean_exposed": 11.1,
+   "missing": 0,
+   "missing_tools": {},
+   "n": 20
+  },
+  "v1|c": {
+   "flows_missing": [],
+   "full": 20,
+   "mean_exposed": 11.1,
+   "missing": 0,
+   "missing_tools": {},
+   "n": 20
+  },
+  "v2|a": {
+   "flows_missing": [
+    "F03",
+    "F04",
+    "F08",
+    "F09",
+    "F10",
+    "F12",
+    "F15",
+    "F17"
+   ],
+   "full": 12,
+   "mean_exposed": 8.0,
+   "missing": 9,
+   "missing_tools": {
+    "F03": [
+     "edge_status_get"
+    ],
+    "F04": [
+     "edge_devices_list"
+    ],
+    "F08": [
+     "egress_allowlist_add"
+    ],
+    "F09": [
+     "integration_subscriptions_list"
+    ],
+    "F10": [
+     "integration_subscriptions_list"
+    ],
+    "F12": [
+     "packages_list"
+    ],
+    "F15": [
+     "packages_list"
+    ],
+    "F17": [
+     "package_collect_preflight",
+     "packages_list"
+    ]
+   },
+   "n": 20
+  },
+  "v2|b": {
+   "flows_missing": [],
+   "full": 20,
+   "mean_exposed": 11.1,
+   "missing": 0,
+   "missing_tools": {},
+   "n": 20
+  },
+  "v2|c": {
+   "flows_missing": [],
+   "full": 20,
+   "mean_exposed": 11.1,
+   "missing": 0,
+   "missing_tools": {},
+   "n": 20
+  }
+ },
+ "failures": {
+  "claude": {
+   "v1|F03|a": 3,
+   "v1|F04|a": 3,
+   "v1|F05|a": 3,
+   "v1|F09|a": 3,
+   "v1|F10|a": 3,
+   "v1|F12|a": 3,
+   "v1|F14|a": 3,
+   "v1|F14|b": 3,
+   "v1|F15|a": 3,
+   "v1|F17|a": 3,
+   "v2|F03|a": 3,
+   "v2|F04|a": 3,
+   "v2|F08|a": 3,
+   "v2|F09|a": 3,
+   "v2|F10|a": 3,
+   "v2|F12|a": 3,
+   "v2|F15|a": 3,
+   "v2|F17|a": 3
+  },
+  "claude|v1|a_flows_failed_all_3": [
+   "F03",
+   "F04",
+   "F05",
+   "F09",
+   "F10",
+   "F12",
+   "F14",
+   "F15",
+   "F17"
+  ],
+  "claude|v1|a_flows_with_any_failure": [
+   "F03",
+   "F04",
+   "F05",
+   "F09",
+   "F10",
+   "F12",
+   "F14",
+   "F15",
+   "F17"
+  ],
+  "claude|v1|b_flows_with_any_failure": [
+   "F14"
+  ],
+  "claude|v2|a_flows_failed_all_3": [
+   "F03",
+   "F04",
+   "F08",
+   "F09",
+   "F10",
+   "F12",
+   "F15",
+   "F17"
+  ],
+  "claude|v2|a_flows_with_any_failure": [
+   "F03",
+   "F04",
+   "F08",
+   "F09",
+   "F10",
+   "F12",
+   "F15",
+   "F17"
+  ],
+  "claude|v2|b_flows_with_any_failure": [],
+  "spark": {
+   "v1|F03|a": 3,
+   "v1|F04|a": 3,
+   "v1|F05|a": 3,
+   "v1|F06|a": 1,
+   "v1|F06|b": 2,
+   "v1|F09|a": 3,
+   "v1|F10|a": 3,
+   "v1|F10|b": 1,
+   "v1|F12|a": 3,
+   "v1|F14|a": 1,
+   "v1|F14|b": 1,
+   "v1|F15|a": 3,
+   "v1|F16|a": 1,
+   "v1|F16|b": 2,
+   "v1|F17|a": 3,
+   "v1|F20|a": 1,
+   "v2|F03|a": 3,
+   "v2|F03|b": 1,
+   "v2|F04|a": 3,
+   "v2|F05|a": 1,
+   "v2|F05|b": 1,
+   "v2|F06|b": 3,
+   "v2|F07|b": 1,
+   "v2|F08|a": 3,
+   "v2|F09|a": 3,
+   "v2|F10|a": 3,
+   "v2|F12|a": 3,
+   "v2|F14|b": 1,
+   "v2|F15|a": 3,
+   "v2|F15|b": 1,
+   "v2|F16|a": 1,
+   "v2|F16|b": 1,
+   "v2|F17|a": 3
+  },
+  "spark|v1|a_flows_failed_all_3": [
+   "F03",
+   "F04",
+   "F05",
+   "F09",
+   "F10",
+   "F12",
+   "F15",
+   "F17"
+  ],
+  "spark|v1|a_flows_with_any_failure": [
+   "F03",
+   "F04",
+   "F05",
+   "F06",
+   "F09",
+   "F10",
+   "F12",
+   "F14",
+   "F15",
+   "F16",
+   "F17",
+   "F20"
+  ],
+  "spark|v1|b_flows_with_any_failure": [
+   "F06",
+   "F10",
+   "F14",
+   "F16"
+  ],
+  "spark|v2|a_flows_failed_all_3": [
+   "F03",
+   "F04",
+   "F08",
+   "F09",
+   "F10",
+   "F12",
+   "F15",
+   "F17"
+  ],
+  "spark|v2|a_flows_with_any_failure": [
+   "F03",
+   "F04",
+   "F05",
+   "F08",
+   "F09",
+   "F10",
+   "F12",
+   "F15",
+   "F16",
+   "F17"
+  ],
+  "spark|v2|b_flows_with_any_failure": [
+   "F03",
+   "F05",
+   "F06",
+   "F07",
+   "F14",
+   "F15",
+   "F16"
+  ]
+ },
+ "first_call_mean_in_tok": {
+  "claude|a": 1469,
+  "claude|b": 1674,
+  "spark|a": 637,
+  "spark|b": 777
+ },
+ "inputs": {
+  "changed_flows": [
+   "F02",
+   "F06",
+   "F07",
+   "F08",
+   "F11",
+   "F14",
+   "F17",
+   "F20"
+  ],
+  "episodes": 480,
+  "episodes_per_model": {
+   "claude": 240,
+   "spark": 240
+  },
+  "exposure_rows": 120,
+  "flows": 20,
+  "n_changed": 8,
+  "n_same": 12,
+  "unique_keys": 480
+ },
+ "note": "mock environment, fictional v2 revision, no live server",
+ "paired": {
+  "claude|v1|b-a|all": {
+   "ci95": [
+    0.2,
+    0.6
+   ],
+   "diff": 0.4,
+   "n_flows": 20
+  },
+  "claude|v1|b-a|changed": {
+   "ci95": [
+    0.0,
+    0.375
+   ],
+   "diff": 0.125,
+   "n_flows": 8
+  },
+  "claude|v1|b-a|same": {
+   "ci95": [
+    0.333,
+    0.833
+   ],
+   "diff": 0.583,
+   "n_flows": 12
+  },
+  "claude|v2|b-a|all": {
+   "ci95": [
+    0.2,
+    0.6
+   ],
+   "diff": 0.4,
+   "n_flows": 20
+  },
+  "claude|v2|b-a|changed": {
+   "ci95": [
+    0.0,
+    0.625
+   ],
+   "diff": 0.25,
+   "n_flows": 8
+  },
+  "claude|v2|b-a|same": {
+   "ci95": [
+    0.25,
+    0.75
+   ],
+   "diff": 0.5,
+   "n_flows": 12
+  },
+  "spark|v1|b-a|all": {
+   "ci95": [
+    0.15,
+    0.6
+   ],
+   "diff": 0.367,
+   "n_flows": 20
+  },
+  "spark|v1|b-a|changed": {
+   "ci95": [
+    -0.083,
+    0.417
+   ],
+   "diff": 0.125,
+   "n_flows": 8
+  },
+  "spark|v1|b-a|same": {
+   "ci95": [
+    0.25,
+    0.806
+   ],
+   "diff": 0.528,
+   "n_flows": 12
+  },
+  "spark|v2|b-a|all": {
+   "ci95": [
+    0.033,
+    0.533
+   ],
+   "diff": 0.283,
+   "n_flows": 20
+  },
+  "spark|v2|b-a|changed": {
+   "ci95": [
+    -0.375,
+    0.5
+   ],
+   "diff": 0.042,
+   "n_flows": 8
+  },
+  "spark|v2|b-a|same": {
+   "ci95": [
+    0.194,
+    0.722
+   ],
+   "diff": 0.444,
+   "n_flows": 12
+  }
+ },
+ "plan": {
+  "claude|v1|a|all": {
+   "in_tok": 113531,
+   "n": 60,
+   "not_given": 0,
+   "old_name": null,
+   "parse_fail": 0,
+   "retry": 16,
+   "success": 0.55,
+   "successes": 33,
+   "unknown": 0,
+   "usd": 0.345
+  },
+  "claude|v1|a|changed": {
+   "in_tok": 38629,
+   "n": 24,
+   "not_given": 0,
+   "old_name": null,
+   "parse_fail": 0,
+   "retry": 2,
+   "success": 0.75,
+   "successes": 18,
+   "unknown": 0,
+   "usd": 0.104
+  },
+  "claude|v1|a|same": {
+   "in_tok": 74902,
+   "n": 36,
+   "not_given": 0,
+   "old_name": null,
+   "parse_fail": 0,
+   "retry": 14,
+   "success": 0.417,
+   "successes": 15,
+   "unknown": 0,
+   "usd": 0.241
+  },
+  "claude|v1|b|all": {
+   "in_tok": 102130,
+   "n": 60,
+   "not_given": 0,
+   "old_name": null,
+   "parse_fail": 0,
+   "retry": 1,
+   "success": 0.95,
+   "successes": 57,
+   "unknown": 0,
+   "usd": 0.244
+  },
+  "claude|v1|b|changed": {
+   "in_tok": 42105,
+   "n": 24,
+   "not_given": 0,
+   "old_name": null,
+   "parse_fail": 0,
+   "retry": 0,
+   "success": 0.875,
+   "successes": 21,
+   "unknown": 0,
+   "usd": 0.095
+  },
+  "claude|v1|b|same": {
+   "in_tok": 60025,
+   "n": 36,
+   "not_given": 0,
+   "old_name": null,
+   "parse_fail": 0,
+   "retry": 1,
+   "success": 1.0,
+   "successes": 36,
+   "unknown": 0,
+   "usd": 0.149
+  },
+  "claude|v2|a|all": {
+   "in_tok": 112965,
+   "n": 60,
+   "not_given": 0,
+   "old_name": 0,
+   "parse_fail": 0,
+   "retry": 15,
+   "success": 0.6,
+   "successes": 36,
+   "unknown": 0,
+   "usd": 0.308
+  },
+  "claude|v2|a|changed": {
+   "in_tok": 40860,
+   "n": 24,
+   "not_given": 0,
+   "old_name": 0,
+   "parse_fail": 0,
+   "retry": 3,
+   "success": 0.75,
+   "successes": 18,
+   "unknown": 0,
+   "usd": 0.111
+  },
+  "claude|v2|a|same": {
+   "in_tok": 72105,
+   "n": 36,
+   "not_given": 0,
+   "old_name": 0,
+   "parse_fail": 0,
+   "retry": 12,
+   "success": 0.5,
+   "successes": 18,
+   "unknown": 0,
+   "usd": 0.197
+  },
+  "claude|v2|b|all": {
+   "in_tok": 100785,
+   "n": 60,
+   "not_given": 0,
+   "old_name": 0,
+   "parse_fail": 0,
+   "retry": 0,
+   "success": 1.0,
+   "successes": 60,
+   "unknown": 0,
+   "usd": 0.223
+  },
+  "claude|v2|b|changed": {
+   "in_tok": 42468,
+   "n": 24,
+   "not_given": 0,
+   "old_name": 0,
+   "parse_fail": 0,
+   "retry": 0,
+   "success": 1.0,
+   "successes": 24,
+   "unknown": 0,
+   "usd": 0.106
+  },
+  "claude|v2|b|same": {
+   "in_tok": 58317,
+   "n": 36,
+   "not_given": 0,
+   "old_name": 0,
+   "parse_fail": 0,
+   "retry": 0,
+   "success": 1.0,
+   "successes": 36,
+   "unknown": 0,
+   "usd": 0.117
+  },
+  "spark|v1|a|all": {
+   "in_tok": 60845,
+   "n": 60,
+   "not_given": 0,
+   "old_name": null,
+   "parse_fail": 4,
+   "retry": 30,
+   "success": 0.533,
+   "successes": 32,
+   "unknown": 0,
+   "usd": 0
+  },
+  "spark|v1|a|changed": {
+   "in_tok": 20848,
+   "n": 24,
+   "not_given": 0,
+   "old_name": null,
+   "parse_fail": 2,
+   "retry": 7,
+   "success": 0.75,
+   "successes": 18,
+   "unknown": 0,
+   "usd": 0
+  },
+  "spark|v1|a|same": {
+   "in_tok": 39997,
+   "n": 36,
+   "not_given": 0,
+   "old_name": null,
+   "parse_fail": 2,
+   "retry": 23,
+   "success": 0.389,
+   "successes": 14,
+   "unknown": 0,
+   "usd": 0
+  },
+  "spark|v1|b|all": {
+   "in_tok": 59097,
+   "n": 60,
+   "not_given": 0,
+   "old_name": null,
+   "parse_fail": 2,
+   "retry": 14,
+   "success": 0.9,
+   "successes": 54,
+   "unknown": 0,
+   "usd": 0
+  },
+  "spark|v1|b|changed": {
+   "in_tok": 22889,
+   "n": 24,
+   "not_given": 0,
+   "old_name": null,
+   "parse_fail": 1,
+   "retry": 3,
+   "success": 0.875,
+   "successes": 21,
+   "unknown": 0,
+   "usd": 0
+  },
+  "spark|v1|b|same": {
+   "in_tok": 36208,
+   "n": 36,
+   "not_given": 0,
+   "old_name": null,
+   "parse_fail": 1,
+   "retry": 11,
+   "success": 0.917,
+   "successes": 33,
+   "unknown": 0,
+   "usd": 0
+  },
+  "spark|v2|a|all": {
+   "in_tok": 62386,
+   "n": 60,
+   "not_given": 0,
+   "old_name": 0,
+   "parse_fail": 5,
+   "retry": 32,
+   "success": 0.567,
+   "successes": 34,
+   "unknown": 0,
+   "usd": 0
+  },
+  "spark|v2|a|changed": {
+   "in_tok": 21130,
+   "n": 24,
+   "not_given": 0,
+   "old_name": 0,
+   "parse_fail": 0,
+   "retry": 7,
+   "success": 0.75,
+   "successes": 18,
+   "unknown": 0,
+   "usd": 0
+  },
+  "spark|v2|a|same": {
+   "in_tok": 41256,
+   "n": 36,
+   "not_given": 0,
+   "old_name": 0,
+   "parse_fail": 5,
+   "retry": 25,
+   "success": 0.444,
+   "successes": 16,
+   "unknown": 0,
+   "usd": 0
+  },
+  "spark|v2|b|all": {
+   "in_tok": 63540,
+   "n": 60,
+   "not_given": 0,
+   "old_name": 0,
+   "parse_fail": 3,
+   "retry": 17,
+   "success": 0.85,
+   "successes": 51,
+   "unknown": 0,
+   "usd": 0
+  },
+  "spark|v2|b|changed": {
+   "in_tok": 24659,
+   "n": 24,
+   "not_given": 0,
+   "old_name": 0,
+   "parse_fail": 2,
+   "retry": 5,
+   "success": 0.792,
+   "successes": 19,
+   "unknown": 0,
+   "usd": 0
+  },
+  "spark|v2|b|same": {
+   "in_tok": 38881,
+   "n": 36,
+   "not_given": 0,
+   "old_name": 0,
+   "parse_fail": 1,
+   "retry": 12,
+   "success": 0.889,
+   "successes": 32,
+   "unknown": 0,
+   "usd": 0
+  }
+ },
+ "regen": {
+  "cache_signature": {
+   "v1|derived": {
+    "hits": 98,
+    "invalidated": 0,
+    "new": 62,
+    "seeds": 160
+   },
+   "v1|lookup_calls": 98,
+   "v1|lookup_tool_entries": 265,
+   "v1|store_calls": 62,
+   "v1|store_tool_entries": 175,
+   "v2|derived": {
+    "hits": 141,
+    "invalidated": 14,
+    "new": 5,
+    "seeds": 160
+   },
+   "v2|lookup_calls": 155,
+   "v2|lookup_tool_entries": 430,
+   "v2|store_calls": 19,
+   "v2|store_tool_entries": 76
+  },
+  "catalogue_size": {
+   "v1": 157,
+   "v2": 160
+  },
+  "exposure_bytes_equal": true,
+  "modeled_tools": {
+   "v1": 50,
+   "v2": 53
+  },
+  "route_lines": 156,
+  "selftest_failures": 0,
+  "selftest_last_line": "selftest [PASS]",
+  "specs_read_b": {
+   "v1": 440,
+   "v2": 453
+  },
+  "specs_read_c": {
+   "v1": 175,
+   "v2": 76
+  },
+  "specs_read_total": {
+   "b": 893,
+   "c": 251,
+   "reduction": 0.719
+  }
+ }
+}

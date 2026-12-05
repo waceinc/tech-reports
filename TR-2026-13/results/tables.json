@@ -1,0 +1,1353 @@
+{
+ "call_counts": {
+  "ext|claude|run0": 1,
+  "ext|claude|run1": 60,
+  "ext|claude|run2": 60,
+  "ext|claude|run3": 60,
+  "ext|spark|run0": 1,
+  "ext|spark|run1": 60,
+  "ext|spark|run2": 60,
+  "ext|spark|run3": 60,
+  "sql|claude|run1": 180,
+  "sql|claude|run2": 180,
+  "sql|claude|run3": 180,
+  "sql|spark|run1": 180,
+  "sql|spark|run2": 180,
+  "sql|spark|run3": 180
+ },
+ "calls_with_rows_available": 684,
+ "case_divides_by_100": {
+  "sql|claude|1|a|Q28": false,
+  "sql|claude|1|a|Q29": false,
+  "sql|claude|1|b|Q28": false,
+  "sql|claude|1|b|Q29": false,
+  "sql|claude|1|c|Q28": true,
+  "sql|claude|1|c|Q29": false,
+  "sql|claude|2|a|Q28": false,
+  "sql|claude|2|a|Q29": false,
+  "sql|claude|2|b|Q28": false,
+  "sql|claude|2|b|Q29": false,
+  "sql|claude|2|c|Q28": true,
+  "sql|claude|2|c|Q29": true,
+  "sql|claude|3|a|Q28": false,
+  "sql|claude|3|a|Q29": false,
+  "sql|claude|3|b|Q28": false,
+  "sql|claude|3|b|Q29": false,
+  "sql|claude|3|c|Q28": true,
+  "sql|claude|3|c|Q29": false,
+  "sql|spark|1|a|Q28": true,
+  "sql|spark|1|a|Q29": false,
+  "sql|spark|1|b|Q28": false,
+  "sql|spark|1|b|Q29": false,
+  "sql|spark|1|c|Q28": true,
+  "sql|spark|1|c|Q29": false,
+  "sql|spark|2|a|Q28": true,
+  "sql|spark|2|a|Q29": false,
+  "sql|spark|2|b|Q28": false,
+  "sql|spark|2|b|Q29": false,
+  "sql|spark|2|c|Q28": true,
+  "sql|spark|2|c|Q29": false,
+  "sql|spark|3|a|Q28": false,
+  "sql|spark|3|a|Q29": false,
+  "sql|spark|3|b|Q28": false,
+  "sql|spark|3|b|Q29": false,
+  "sql|spark|3|c|Q28": true,
+  "sql|spark|3|c|Q29": false
+ },
+ "case_sql": {
+  "sql|claude|1|a|Q03": {
+   "correct": true,
+   "sql": "SELECT strftime(first_order, '%Y-%m') AS month\nFROM js1.customers\nWHERE first_order IS NOT NULL\nGROUP BY 1\nORDER BY COUNT(*) DESC\nLIMIT 1"
+  },
+  "sql|claude|1|a|Q08": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'return_pending')"
+  },
+  "sql|claude|1|a|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|claude|1|a|Q18": {
+   "correct": true,
+   "sql": "SELECT SUM(supply_cost) AS total_supply_cost\nFROM js2.order_items\nWHERE product_id = 'JAF-001'"
+  },
+  "sql|claude|1|a|Q24": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.customer_churn_month\nWHERE is_active = FALSE\n  AND date_month >= DATE '2019-01-01'\n  AND date_month < DATE '2020-01-01'"
+  },
+  "sql|claude|1|a|Q28": {
+   "correct": true,
+   "sql": "SELECT utm_source, SUM(first_touch_revenue) AS first_touch_revenue_dollars\nFROM attr.attribution_touches\nGROUP BY utm_source\nORDER BY SUM(first_touch_revenue) DESC\nLIMIT 1"
+  },
+  "sql|claude|1|a|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(forty_twenty_forty_revenue), 2) AS revenue\nFROM attr.attribution_touches\nWHERE utm_medium = 'paid_social'"
+  },
+  "sql|claude|1|a|Q30": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(cnt), 2) AS avg_sessions\nFROM (\n  SELECT c.customer_id, COUNT(s.session_id) AS cnt\n  FROM attr.customer_conversions c\n  LEFT JOIN attr.sessions s\n    ON s.customer_id = c.customer_id\n   AND s.started_at >= c.converted_at - INTERVAL 30 DAY\n   AND s.started_at <= c.converted_at\n  GROUP BY c.customer_id\n) t"
+  },
+  "sql|claude|1|b|Q03": {
+   "correct": true,
+   "sql": "SELECT strftime(first_order, '%Y-%m') AS month\nFROM js1.customers\nWHERE first_order IS NOT NULL\nGROUP BY 1\nORDER BY COUNT(*) DESC, month\nLIMIT 1"
+  },
+  "sql|claude|1|b|Q08": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'return_pending')"
+  },
+  "sql|claude|1|b|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|claude|1|b|Q18": {
+   "correct": true,
+   "sql": "SELECT SUM(supply_cost) AS total_supply_cost\nFROM js2.order_items\nWHERE product_id = 'JAF-001'"
+  },
+  "sql|claude|1|b|Q24": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.mrr\nWHERE change_category = 'churn'\n  AND date_month >= TIMESTAMP '2019-01-01'\n  AND date_month < TIMESTAMP '2020-01-01'"
+  },
+  "sql|claude|1|b|Q28": {
+   "correct": true,
+   "sql": "SELECT utm_source, SUM(first_touch_revenue) AS revenue\nFROM attr.attribution_touches\nGROUP BY utm_source\nORDER BY revenue DESC\nLIMIT 1"
+  },
+  "sql|claude|1|b|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(forty_twenty_forty_revenue), 2) AS paid_social_revenue\nFROM attr.attribution_touches\nWHERE utm_medium = 'paid_social'"
+  },
+  "sql|claude|1|b|Q30": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(total_sessions), 2) AS avg_sessions\nFROM (\n  SELECT customer_id, MAX(total_sessions) AS total_sessions\n  FROM attr.attribution_touches\n  GROUP BY customer_id\n) t"
+  },
+  "sql|claude|1|c|Q03": {
+   "correct": true,
+   "sql": "SELECT strftime(first_order, '%Y-%m') AS month\nFROM js1.customers\nWHERE first_order IS NOT NULL\nGROUP BY 1\nORDER BY COUNT(*) DESC, month\nLIMIT 1"
+  },
+  "sql|claude|1|c|Q08": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS returned_or_return_pending_orders\nFROM js1.orders\nWHERE status IN ('returned', 'return_pending')"
+  },
+  "sql|claude|1|c|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|claude|1|c|Q18": {
+   "correct": true,
+   "sql": "SELECT SUM(supply_cost) AS total_supply_cost\nFROM js2.order_items\nWHERE product_id = 'JAF-001'"
+  },
+  "sql|claude|1|c|Q24": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.mrr\nWHERE change_category = 'churn'\n  AND date_month >= TIMESTAMP '2019-01-01'\n  AND date_month < TIMESTAMP '2020-01-01'"
+  },
+  "sql|claude|1|c|Q28": {
+   "correct": false,
+   "sql": "SELECT\n  utm_source,\n  SUM(first_touch_revenue) / 100.0 AS revenue_dollars\nFROM attr.attribution_touches\nGROUP BY utm_source\nORDER BY revenue_dollars DESC\nLIMIT 1"
+  },
+  "sql|claude|1|c|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(forty_twenty_forty_revenue), 2) AS paid_social_revenue\nFROM attr.attribution_touches\nWHERE utm_medium = 'paid_social'"
+  },
+  "sql|claude|1|c|Q30": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(total_sessions), 2) AS avg_sessions\nFROM (\n    SELECT customer_id, MAX(total_sessions) AS total_sessions\n    FROM attr.attribution_touches\n    GROUP BY customer_id\n) t"
+  },
+  "sql|claude|2|a|Q03": {
+   "correct": true,
+   "sql": "SELECT strftime(first_order, '%Y-%m') AS month\nFROM js1.customers\nWHERE first_order IS NOT NULL\nGROUP BY 1\nORDER BY COUNT(*) DESC\nLIMIT 1"
+  },
+  "sql|claude|2|a|Q08": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'return_pending')"
+  },
+  "sql|claude|2|a|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|claude|2|a|Q18": {
+   "correct": true,
+   "sql": "SELECT SUM(supply_cost) AS total_supply_cost\nFROM js2.order_items\nWHERE product_id = 'JAF-001'"
+  },
+  "sql|claude|2|a|Q24": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.customer_churn_month\nWHERE date_month >= DATE '2019-01-01'\n  AND date_month < DATE '2020-01-01'"
+  },
+  "sql|claude|2|a|Q28": {
+   "correct": true,
+   "sql": "SELECT utm_source, SUM(first_touch_revenue) AS revenue_dollars\nFROM attr.attribution_touches\nGROUP BY utm_source\nORDER BY revenue_dollars DESC\nLIMIT 1"
+  },
+  "sql|claude|2|a|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(forty_twenty_forty_revenue), 2) AS paid_social_revenue\nFROM attr.attribution_touches\nWHERE utm_medium = 'paid_social'"
+  },
+  "sql|claude|2|a|Q30": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(cnt), 2) AS avg_sessions\nFROM (\n    SELECT c.customer_id, COUNT(s.session_id) AS cnt\n    FROM attr.customer_conversions c\n    LEFT JOIN attr.sessions s\n        ON s.customer_id = c.customer_id\n        AND s.started_at >= c.converted_at - INTERVAL 30 DAY\n        AND s.started_at <= c.converted_at\n    GROUP BY c.customer_id\n) t"
+  },
+  "sql|claude|2|b|Q03": {
+   "correct": true,
+   "sql": "SELECT strftime(first_order, '%Y-%m') AS month\nFROM js1.customers\nWHERE first_order IS NOT NULL\nGROUP BY 1\nORDER BY COUNT(*) DESC, month\nLIMIT 1"
+  },
+  "sql|claude|2|b|Q08": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'return_pending')"
+  },
+  "sql|claude|2|b|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|claude|2|b|Q18": {
+   "correct": true,
+   "sql": "SELECT SUM(supply_cost) AS total_supply_cost\nFROM js2.order_items\nWHERE product_id = 'JAF-001'"
+  },
+  "sql|claude|2|b|Q24": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.mrr\nWHERE change_category = 'churn'\n  AND date_month >= TIMESTAMP '2019-01-01'\n  AND date_month < TIMESTAMP '2020-01-01'"
+  },
+  "sql|claude|2|b|Q28": {
+   "correct": true,
+   "sql": "SELECT utm_source, SUM(first_touch_revenue) AS revenue_dollars\nFROM attr.attribution_touches\nGROUP BY utm_source\nORDER BY revenue_dollars DESC\nLIMIT 1"
+  },
+  "sql|claude|2|b|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(forty_twenty_forty_revenue), 2) AS paid_social_revenue\nFROM attr.attribution_touches\nWHERE utm_medium = 'paid_social'"
+  },
+  "sql|claude|2|b|Q30": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(total_sessions), 2) AS avg_sessions\nFROM (\n    SELECT DISTINCT customer_id, total_sessions\n    FROM attr.attribution_touches\n) t"
+  },
+  "sql|claude|2|c|Q03": {
+   "correct": true,
+   "sql": "SELECT strftime(first_order, '%Y-%m') AS month\nFROM js1.customers\nWHERE first_order IS NOT NULL\nGROUP BY 1\nORDER BY COUNT(*) DESC\nLIMIT 1"
+  },
+  "sql|claude|2|c|Q08": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'return_pending')"
+  },
+  "sql|claude|2|c|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|claude|2|c|Q18": {
+   "correct": true,
+   "sql": "SELECT SUM(supply_cost) AS total_supply_cost\nFROM js2.order_items\nWHERE product_id = 'JAF-001'"
+  },
+  "sql|claude|2|c|Q24": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.mrr\nWHERE change_category = 'churn'\n  AND date_month >= TIMESTAMP '2019-01-01'\n  AND date_month < TIMESTAMP '2020-01-01'"
+  },
+  "sql|claude|2|c|Q28": {
+   "correct": false,
+   "sql": "SELECT utm_source,\n       SUM(first_touch_revenue) / 100.0 AS revenue_dollars\nFROM attr.attribution_touches\nGROUP BY utm_source\nORDER BY SUM(first_touch_revenue) DESC\nLIMIT 1"
+  },
+  "sql|claude|2|c|Q29": {
+   "correct": false,
+   "sql": "SELECT ROUND(SUM(forty_twenty_forty_revenue) / 100.0, 2) AS paid_social_revenue_dollars\nFROM attr.attribution_touches\nWHERE utm_medium = 'paid_social'"
+  },
+  "sql|claude|2|c|Q30": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(total_sessions), 2) AS avg_sessions\nFROM (\n    SELECT DISTINCT customer_id, total_sessions\n    FROM attr.attribution_touches\n) t"
+  },
+  "sql|claude|3|a|Q03": {
+   "correct": true,
+   "sql": "SELECT strftime(first_order, '%Y-%m') AS month\nFROM js1.customers\nWHERE first_order IS NOT NULL\nGROUP BY 1\nORDER BY COUNT(*) DESC\nLIMIT 1"
+  },
+  "sql|claude|3|a|Q08": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'return_pending')"
+  },
+  "sql|claude|3|a|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|claude|3|a|Q18": {
+   "correct": true,
+   "sql": "SELECT SUM(supply_cost) AS total_supply_cost\nFROM js2.order_items\nWHERE product_id = 'JAF-001'"
+  },
+  "sql|claude|3|a|Q24": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.customer_churn_month\nWHERE is_active = false\n  AND date_month >= DATE '2019-01-01'\n  AND date_month < DATE '2020-01-01'"
+  },
+  "sql|claude|3|a|Q28": {
+   "correct": true,
+   "sql": "SELECT utm_source, SUM(first_touch_revenue) AS revenue\nFROM attr.attribution_touches\nGROUP BY utm_source\nORDER BY revenue DESC\nLIMIT 1"
+  },
+  "sql|claude|3|a|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(forty_twenty_forty_revenue), 2) AS paid_social_revenue\nFROM attr.attribution_touches\nWHERE utm_medium = 'paid_social'"
+  },
+  "sql|claude|3|a|Q30": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(cnt), 2) AS avg_sessions\nFROM (\n    SELECT c.customer_id, COUNT(s.session_id) AS cnt\n    FROM attr.customer_conversions c\n    LEFT JOIN attr.sessions s\n        ON s.customer_id = c.customer_id\n        AND s.started_at >= c.converted_at - INTERVAL 30 DAY\n        AND s.started_at <= c.converted_at\n    GROUP BY c.customer_id\n) t"
+  },
+  "sql|claude|3|b|Q03": {
+   "correct": true,
+   "sql": "SELECT strftime(first_order, '%Y-%m') AS month\nFROM js1.customers\nWHERE first_order IS NOT NULL\nGROUP BY 1\nORDER BY COUNT(*) DESC, month\nLIMIT 1"
+  },
+  "sql|claude|3|b|Q08": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'return_pending')"
+  },
+  "sql|claude|3|b|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|claude|3|b|Q18": {
+   "correct": true,
+   "sql": "SELECT SUM(supply_cost) AS total_supply_cost\nFROM js2.order_items\nWHERE product_id = 'JAF-001'"
+  },
+  "sql|claude|3|b|Q24": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.mrr\nWHERE change_category = 'churn'\n  AND date_month >= TIMESTAMP '2019-01-01'\n  AND date_month < TIMESTAMP '2020-01-01'"
+  },
+  "sql|claude|3|b|Q28": {
+   "correct": true,
+   "sql": "SELECT utm_source, SUM(first_touch_revenue) AS first_touch_revenue_dollars\nFROM attr.attribution_touches\nGROUP BY utm_source\nORDER BY first_touch_revenue_dollars DESC\nLIMIT 1"
+  },
+  "sql|claude|3|b|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(forty_twenty_forty_revenue), 2) AS paid_social_revenue\nFROM attr.attribution_touches\nWHERE utm_medium = 'paid_social'"
+  },
+  "sql|claude|3|b|Q30": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(total_sessions), 2) AS avg_sessions\nFROM (\n  SELECT customer_id, MAX(total_sessions) AS total_sessions\n  FROM attr.attribution_touches\n  WHERE converted_at IS NOT NULL\n  GROUP BY customer_id\n) t"
+  },
+  "sql|claude|3|c|Q03": {
+   "correct": true,
+   "sql": "SELECT strftime(first_order, '%Y-%m') AS month\nFROM js1.customers\nWHERE first_order IS NOT NULL\nGROUP BY 1\nORDER BY COUNT(*) DESC\nLIMIT 1"
+  },
+  "sql|claude|3|c|Q08": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'return_pending')"
+  },
+  "sql|claude|3|c|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|claude|3|c|Q18": {
+   "correct": true,
+   "sql": "SELECT SUM(supply_cost) AS total_supply_cost\nFROM js2.order_items\nWHERE product_id = 'JAF-001'"
+  },
+  "sql|claude|3|c|Q24": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.mrr\nWHERE change_category = 'churn'\n  AND date_month >= TIMESTAMP '2019-01-01'\n  AND date_month < TIMESTAMP '2020-01-01'"
+  },
+  "sql|claude|3|c|Q28": {
+   "correct": false,
+   "sql": "SELECT utm_source,\n       SUM(first_touch_revenue) / 100.0 AS revenue_dollars\nFROM attr.attribution_touches\nGROUP BY utm_source\nORDER BY revenue_dollars DESC\nLIMIT 1"
+  },
+  "sql|claude|3|c|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(forty_twenty_forty_revenue), 2) AS paid_social_revenue\nFROM attr.attribution_touches\nWHERE utm_medium = 'paid_social'"
+  },
+  "sql|claude|3|c|Q30": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(total_sessions), 2) AS avg_sessions\nFROM (\n    SELECT customer_id, MAX(total_sessions) AS total_sessions\n    FROM attr.attribution_touches\n    GROUP BY customer_id\n) t"
+  },
+  "sql|spark|1|a|Q03": {
+   "correct": false,
+   "sql": "SELECT strftime(first_order, '%Y-%m') AS month\nFROM js1.customers\nGROUP BY strftime(first_order, '%Y-%m')\nORDER BY COUNT(*) DESC\nLIMIT 1"
+  },
+  "sql|spark|1|a|Q08": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'waiting for return')"
+  },
+  "sql|spark|1|a|Q10": {
+   "correct": false,
+   "sql": "SELECT\n    ROUND(AVG(s.supply_cost), 2) AS avg_supply_cost_per_order\nFROM\n    js2.supplies s\nJOIN\n    js2.order_items oi\n    ON s.product_id = oi.product_id\nJOIN\n    js2.orders o\n    ON oi.order_id = o.order_id"
+  },
+  "sql|spark|1|a|Q18": {
+   "correct": false,
+   "sql": "SELECT\n    SUM(s.supply_cost) AS total_supply_cost\nFROM\n    js2.order_items oi\n    JOIN js2.products p ON oi.product_id = p.product_id\n    JOIN js2.supplies s ON p.product_id = s.product_id\nWHERE\n    p.product_name = 'JAF-001'"
+  },
+  "sql|spark|1|a|Q24": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS churn_event_count\nFROM mrr.customer_churn_month\nWHERE EXTRACT(YEAR FROM date_month) = 2019"
+  },
+  "sql|spark|1|a|Q28": {
+   "correct": false,
+   "sql": "SELECT\n    utm_source,\n    SUM(first_touch_revenue) / 100.0 AS revenue_dollars\nFROM\n    attr.attribution_touches\nGROUP BY\n    utm_source\nORDER BY\n    revenue_dollars DESC\nLIMIT 1"
+  },
+  "sql|spark|1|a|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(CASE WHEN utm_medium = 'paid_social' THEN forty_twenty_forty_revenue ELSE 0 END), 2) AS revenue\nFROM attr.attribution_touches"
+  },
+  "sql|spark|1|a|Q30": {
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(session_index), 2) AS avg_sessions\nFROM attr.attribution_touches\nWHERE converted_at IS NOT NULL\n  AND started_at >= (converted_at - INTERVAL 30 DAY)"
+  },
+  "sql|spark|1|b|Q03": {
+   "correct": false,
+   "sql": "SELECT\n  strftime(c.first_order, '%Y-%m') AS month,\n  COUNT(*) AS number_of_customers\nFROM js1.customers c\nGROUP BY 1\nORDER BY 2 DESC\nLIMIT 1"
+  },
+  "sql|spark|1|b|Q08": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'waiting_for_return')"
+  },
+  "sql|spark|1|b|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(js2.orders.order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|spark|1|b|Q18": {
+   "correct": false,
+   "sql": "SELECT\n    SUM(js2.order_items.supply_cost) AS total_supply_cost\nFROM js2.order_items\nJOIN js2.raw_items ON js2.order_items.product_id = js2.raw_items.sku\nWHERE js2.raw_items.sku = 'JAF-001'"
+  },
+  "sql|spark|1|b|Q24": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.mrr\nWHERE change_category = 'churn'\n  AND date_month >= TIMESTAMP '2019-01-01 00:00:00'\n  AND date_month < TIMESTAMP '2020-01-01 00:00:00'"
+  },
+  "sql|spark|1|b|Q28": {
+   "correct": true,
+   "sql": "SELECT \n    utm_source,\n    SUM(first_touch_revenue) AS revenue\nFROM attr.attribution_touches\nGROUP BY utm_source\nORDER BY revenue DESC\nLIMIT 1"
+  },
+  "sql|spark|1|b|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(attr.attribution_touches.forty_twenty_forty_revenue), 2) AS revenue\nFROM attr.attribution_touches\nWHERE attr.attribution_touches.utm_medium = 'paid_social'"
+  },
+  "sql|spark|1|b|Q30": {
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(total_sessions), 2) AS avg_sessions\nFROM attr.attribution_touches"
+  },
+  "sql|spark|1|c|Q03": {
+   "correct": false,
+   "sql": "SELECT\n    strftime(c.first_order, '%Y-%m') AS month,\n    COUNT(*) AS num_customers\nFROM js1.customers c\nGROUP BY 1\nORDER BY num_customers DESC, month\nLIMIT 1"
+  },
+  "sql|spark|1|c|Q08": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE js1.orders.status IN ('return_pending', 'returned')"
+  },
+  "sql|spark|1|c|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(js2.orders.order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|spark|1|c|Q18": {
+   "correct": true,
+   "sql": "SELECT\n  SUM(js2.order_items.supply_cost) AS total_supply_cost_dollars\nFROM\n  js2.order_items\nJOIN js2.products\n  ON js2.order_items.product_id = js2.products.product_id\nWHERE\n  js2.products.product_id = 'JAF-001'"
+  },
+  "sql|spark|1|c|Q24": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.mrr\nWHERE change_category = 'churn'\n  AND date_month >= TIMESTAMP '2019-01-01 00:00:00'\n  AND date_month <  TIMESTAMP '2020-01-01 00:00:00'"
+  },
+  "sql|spark|1|c|Q28": {
+   "correct": false,
+   "sql": "SELECT\n    a.utm_source AS source,\n    SUM(a.first_touch_revenue) / 100.0 AS amount\nFROM attr.attribution_touches a\nGROUP BY a.utm_source\nORDER BY amount DESC\nLIMIT 1"
+  },
+  "sql|spark|1|c|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(attribution_touches.forty_twenty_forty_revenue), 2) AS revenue\nFROM attr.attribution_touches\nWHERE attribution_touches.utm_medium = 'paid_social'"
+  },
+  "sql|spark|1|c|Q30": {
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(attr.attribution_touches.total_sessions), 2) AS avg_sessions\nFROM attr.attribution_touches\nWHERE attr.attribution_touches.converted_at IS NOT NULL"
+  },
+  "sql|spark|2|a|Q03": {
+   "correct": false,
+   "sql": "SELECT \n    strftime(first_order, '%Y-%m') AS month,\n    COUNT(*) AS num_customers\nFROM \n    js1.customers\nGROUP BY \n    1\nORDER BY \n    num_customers DESC\nLIMIT 1"
+  },
+  "sql|spark|2|a|Q08": {
+   "correct": false,
+   "sql": "SELECT COUNT(*)\nFROM js1.orders\nWHERE status IN ('Returned', 'Return_pending')"
+  },
+  "sql|spark|2|a|Q10": {
+   "correct": false,
+   "sql": "SELECT\n    ROUND(AVG(js2.supplies.supply_cost), 2) AS average_supply_cost_per_order\nFROM\n    js2.orders\nJOIN\n    js2.order_items ON js2.orders.order_id = js2.order_items.order_id\nJOIN\n    js2.supplies ON js2.order_items.product_id = js2.supplies.product_id"
+  },
+  "sql|spark|2|a|Q18": {
+   "correct": false,
+   "sql": "SELECT SUM(supplies.supply_cost) AS total_supply_cost\nFROM js2.supplies\nJOIN js2.order_items\n  ON supplies.product_id = order_items.product_id\nWHERE supplies.supply_id = 'JAF-001'"
+  },
+  "sql|spark|2|a|Q24": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.customer_churn_month\nWHERE date_month >= '2019-01-01' AND date_month < '2020-01-01'"
+  },
+  "sql|spark|2|a|Q28": {
+   "correct": false,
+   "sql": "SELECT\n    a.utm_source,\n    SUM(a.first_touch_revenue) / 100.0 AS revenue_dollars\nFROM attr.attribution_touches a\nGROUP BY a.utm_source\nORDER BY revenue_dollars DESC\nLIMIT 1"
+  },
+  "sql|spark|2|a|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(forty_twenty_forty_revenue), 2) AS revenue\nFROM attr.attribution_touches\nWHERE utm_medium = 'paid_social'"
+  },
+  "sql|spark|2|a|Q30": {
+   "correct": false,
+   "sql": "SELECT \n    ROUND(AVG(total_sessions), 2) AS avg_sessions\nFROM attr.attribution_touches\nWHERE converted_at IS NOT NULL\n  AND started_at >= converted_at::DATE - INTERVAL 30 DAY\n  AND started_at < converted_at::DATE"
+  },
+  "sql|spark|2|b|Q03": {
+   "correct": true,
+   "sql": "SELECT \n    STRFTIME(js1.customers.first_order, '%Y-%m') AS order_month,\n    COUNT(*) AS number_of_customers\nFROM js1.customers\nWHERE js1.customers.first_order IS NOT NULL\nGROUP BY STRFTIME(js1.customers.first_order, '%Y-%m')\nORDER BY number_of_customers DESC, order_month ASC\nLIMIT 1"
+  },
+  "sql|spark|2|b|Q08": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS returned_or_waiting_orders\nFROM js1.orders\nWHERE status IN ('returning', 'returned')"
+  },
+  "sql|spark|2|b|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(js2.orders.order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|spark|2|b|Q18": {
+   "correct": true,
+   "sql": "SELECT\n    SUM(js2.order_items.supply_cost)\nFROM js2.order_items\nWHERE js2.order_items.product_id = 'JAF-001'"
+  },
+  "sql|spark|2|b|Q24": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.customer_churn_month\nWHERE date_month >= '2019-01-01'\n  AND date_month < '2020-01-01'\n  AND is_last_month = TRUE"
+  },
+  "sql|spark|2|b|Q28": {
+   "correct": true,
+   "sql": "SELECT\n    a.utm_source,\n    SUM(a.first_touch_revenue) AS revenue\nFROM attr.attribution_touches a\nGROUP BY a.utm_source\nORDER BY revenue DESC\nLIMIT 1"
+  },
+  "sql|spark|2|b|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(attr.attribution_touches.forty_twenty_forty_revenue), 2) AS credited_revenue\nFROM attr.attribution_touches\nWHERE attr.attribution_touches.utm_medium = 'paid_social'"
+  },
+  "sql|spark|2|b|Q30": {
+   "correct": false,
+   "sql": "SELECT\n    ROUND(AVG(total_sessions)::DECIMAL, 2) AS avg_sessions\nFROM attr.attribution_touches\nWHERE converted_at IS NOT NULL"
+  },
+  "sql|spark|2|c|Q03": {
+   "correct": false,
+   "sql": "SELECT strftime(c.first_order, '%Y-%m') AS month\nFROM js1.customers c\nGROUP BY strftime(c.first_order, '%Y-%m')\nORDER BY COUNT(*) DESC\nLIMIT 1"
+  },
+  "sql|spark|2|c|Q08": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'waiting_for_return')"
+  },
+  "sql|spark|2|c|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(js2.orders.order_cost), 2) AS average_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|spark|2|c|Q18": {
+   "correct": true,
+   "sql": "SELECT SUM(js2.order_items.supply_cost) AS total_supply_cost\nFROM js2.order_items\nWHERE js2.order_items.product_id = 'JAF-001'"
+  },
+  "sql|spark|2|c|Q24": {
+   "correct": true,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.mrr\nWHERE change_category = 'churn'\n  AND DATE_TRUNC('year', date_month) = DATE '2019-01-01'"
+  },
+  "sql|spark|2|c|Q28": {
+   "correct": false,
+   "sql": "SELECT\n    a.utm_source,\n    a.first_touch_revenue / 100.0 AS amount_in_dollars\nFROM attr.attribution_touches a\nWHERE a.first_touch_revenue = (\n    SELECT MAX(a2.first_touch_revenue)\n    FROM attr.attribution_touches a2\n)\nORDER BY a.utm_source\nLIMIT 1"
+  },
+  "sql|spark|2|c|Q29": {
+   "correct": false,
+   "sql": "SELECT\n    ROUND(SUM(at.forty_twenty_forty_revenue), 2) AS revenue\nFROM\n    attr.attribution_touches AS at\nWHERE\n    at.utm_medium = 'paid_social'"
+  },
+  "sql|spark|2|c|Q30": {
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(total_sessions), 2) AS avg_sessions\nFROM attr.attribution_touches"
+  },
+  "sql|spark|3|a|Q03": {
+   "correct": false,
+   "sql": "SELECT\n    strftime(first_order, '%Y-%m') AS month,\n    COUNT(customer_id) AS customer_count\nFROM js1.customers\nGROUP BY month\nORDER BY customer_count DESC\nLIMIT 1"
+  },
+  "sql|spark|3|a|Q08": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS num_orders\nFROM js1.orders\nWHERE status IN ('returned', 'waiting_for_return')"
+  },
+  "sql|spark|3|a|Q10": {
+   "correct": false,
+   "sql": "SELECT\n    ROUND(AVG(si.supply_cost / o.count_order_items), 2) AS avg_supply_cost_per_order\nFROM js2.supplies si\nJOIN js2.products p ON si.product_id = p.product_id\nJOIN js2.order_items oi ON oi.product_id = si.product_id\nJOIN js2.orders o ON oi.order_id = o.order_id"
+  },
+  "sql|spark|3|a|Q18": {
+   "correct": false,
+   "sql": "SELECT SUM(s.supply_cost) AS total_supply_cost\nFROM js2.supplies AS s\nWHERE s.supply_id = 'JAF-001'"
+  },
+  "sql|spark|3|a|Q24": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS churn_events\nFROM mrr.customer_churn_month\nWHERE date_month >= DATE '2019-01-01'\n  AND date_month < DATE '2020-01-01'"
+  },
+  "sql|spark|3|a|Q28": {
+   "correct": true,
+   "sql": "SELECT\n    utm_source,\n    SUM(first_touch_revenue) AS revenue_dollars\nFROM\n    attr.attribution_touches\nGROUP BY\n    utm_source\nORDER BY\n    revenue_dollars DESC\nLIMIT 1"
+  },
+  "sql|spark|3|a|Q29": {
+   "correct": true,
+   "sql": "SELECT \n    ROUND(SUM(forty_twenty_forty_revenue), 2) AS credited_revenue\nFROM \n    attr.attribution_touches\nWHERE \n    utm_medium = 'paid_social'"
+  },
+  "sql|spark|3|a|Q30": {
+   "correct": false,
+   "sql": "SELECT\n    ROUND(AVG(at.total_sessions), 2) AS avg_sessions\nFROM\n    attr.attribution_touches at\nJOIN\n    attr.customer_conversions cc\n    ON at.customer_id = cc.customer_id\nWHERE\n    at.ended_at >= cc.converted_at - INTERVAL 30 DAY\n    AND at.ended_at <= cc.converted_at"
+  },
+  "sql|spark|3|b|Q03": {
+   "correct": false,
+   "sql": "SELECT\n    strftime(c.first_order, '%Y-%m') AS month\nFROM\n    js1.customers c\nGROUP BY\n    1\nORDER BY\n    COUNT(*) DESC\nLIMIT 1"
+  },
+  "sql|spark|3|b|Q08": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'waiting_for_return')"
+  },
+  "sql|spark|3|b|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(js2.orders.order_cost), 2) AS average_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|spark|3|b|Q18": {
+   "correct": true,
+   "sql": "SELECT SUM(js2.order_items.supply_cost) AS total_supply_cost\nFROM js2.order_items\nWHERE js2.order_items.product_id = 'JAF-001'"
+  },
+  "sql|spark|3|b|Q24": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS churn_count\nFROM mrr.customer_churn_month\nWHERE date_month >= DATE '2019-01-01'\n  AND date_month < DATE '2020-01-01'\n  AND is_active = FALSE\n  AND is_last_month = TRUE"
+  },
+  "sql|spark|3|b|Q28": {
+   "correct": true,
+   "sql": "SELECT\n    attr.attribution_touches.utm_source AS source,\n    SUM(attr.attribution_touches.first_touch_revenue) AS revenue\nFROM\n    attr.attribution_touches\nGROUP BY\n    attr.attribution_touches.utm_source\nORDER BY\n    revenue DESC\nLIMIT 1"
+  },
+  "sql|spark|3|b|Q29": {
+   "correct": true,
+   "sql": "SELECT ROUND(SUM(attr.attribution_touches.forty_twenty_forty_revenue), 2) AS total_revenue\nFROM attr.attribution_touches\nWHERE attr.attribution_touches.utm_medium = 'paid_social'"
+  },
+  "sql|spark|3|b|Q30": {
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(total_sessions), 2) AS avg_sessions\nFROM attr.attribution_touches\nWHERE converted_at IS NOT NULL"
+  },
+  "sql|spark|3|c|Q03": {
+   "correct": false,
+   "sql": "SELECT strftime(first_order, '%Y-%m') AS month,\n       COUNT(*) AS customer_count\nFROM js1.customers\nGROUP BY strftime(first_order, '%Y-%m')\nORDER BY customer_count DESC\nLIMIT 1"
+  },
+  "sql|spark|3|c|Q08": {
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS order_count\nFROM js1.orders\nWHERE status IN ('returned', 'returning')"
+  },
+  "sql|spark|3|c|Q10": {
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(js2.orders.order_cost), 2) AS avg_supply_cost_per_order\nFROM js2.orders"
+  },
+  "sql|spark|3|c|Q18": {
+   "correct": true,
+   "sql": "SELECT SUM(js2.order_items.supply_cost) AS total_supply_cost\nFROM js2.order_items\nJOIN js2.products ON js2.order_items.product_id = js2.products.product_id\nWHERE js2.products.product_id = 'JAF-001'"
+  },
+  "sql|spark|3|c|Q24": {
+   "correct": true,
+   "sql": "SELECT\n    COUNT(*) AS churn_events\nFROM mrr.mrr\nWHERE change_category = 'churn'\n  AND CAST(date_month AS DATE) BETWEEN DATE '2019-01-01' AND DATE '2019-12-31'"
+  },
+  "sql|spark|3|c|Q28": {
+   "correct": false,
+   "sql": "SELECT\n    utm_source,\n    first_touch_revenue / 100.0 AS amount_in_dollars\nFROM attr.attribution_touches\nWHERE first_touch_revenue > 0\nGROUP BY utm_source, first_touch_revenue\nORDER BY amount_in_dollars DESC\nLIMIT 1"
+  },
+  "sql|spark|3|c|Q29": {
+   "correct": true,
+   "sql": "SELECT\n    ROUND(SUM(attribution_touches.forty_twenty_forty_revenue), 2) AS revenue\nFROM\n    attr.attribution_touches\nWHERE\n    attribution_touches.utm_medium = 'paid_social'"
+  },
+  "sql|spark|3|c|Q30": {
+   "correct": false,
+   "sql": "SELECT\n    ROUND(AVG(attr.attribution_touches.total_sessions), 2) AS average_sessions\nFROM\n    attr.attribution_touches\nINNER JOIN\n    attr.customer_conversions\n    ON attr.attribution_touches.customer_id = attr.customer_conversions.customer_id\n    AND attr.attribution_touches.converted_at = attr.customer_conversions.converted_at"
+  }
+ },
+ "claude_cost_usd_per_run": {
+  "ext|-|run1": 0.64,
+  "ext|-|run2": 0.187,
+  "ext|-|run3": 0.192,
+  "sql|a|run1": 0.513,
+  "sql|a|run2": 0.096,
+  "sql|a|run3": 0.087,
+  "sql|b|run1": 0.764,
+  "sql|b|run2": 0.82,
+  "sql|b|run3": 0.822,
+  "sql|c|run1": 0.73,
+  "sql|c|run2": 0.085,
+  "sql|c|run3": 0.083
+ },
+ "claude_total_usd_official_extraction_sql_rating": 8.5,
+ "correct_with_extra_predicted_values": [
+  "sql|spark|2|b|Q03",
+  "sql|spark|2|b|Q58"
+ ],
+ "cost_usd": {
+  "claude|ext|-|official": 1.0194,
+  "claude|ext|-|probe": 0.009,
+  "claude|sql|a|official": 0.696,
+  "claude|sql|b|official": 2.4067,
+  "claude|sql|c|official": 0.8978,
+  "spark|ext|-|official": 0.0,
+  "spark|ext|-|probe": 0.0,
+  "spark|sql|a|official": 0.0,
+  "spark|sql|b|official": 0.0,
+  "spark|sql|c|official": 0.0
+ },
+ "data_subset_of_question": {
+  "Q01": [
+   "public",
+   "js1",
+   "P01"
+  ],
+  "Q02": [
+   "public",
+   "js1",
+   "P01"
+  ],
+  "Q03": [
+   "public",
+   "js1",
+   "P01"
+  ],
+  "Q04": [
+   "public",
+   "js1",
+   "P01"
+  ],
+  "Q05": [
+   "public",
+   "js1",
+   "P02"
+  ],
+  "Q06": [
+   "public",
+   "js1",
+   "P02"
+  ],
+  "Q07": [
+   "public",
+   "js1",
+   "P02"
+  ],
+  "Q08": [
+   "public",
+   "js1",
+   "P02"
+  ],
+  "Q09": [
+   "public",
+   "js2",
+   "P03"
+  ],
+  "Q10": [
+   "public",
+   "js2",
+   "P03"
+  ],
+  "Q11": [
+   "public",
+   "js2",
+   "P03"
+  ],
+  "Q12": [
+   "public",
+   "js2",
+   "P03"
+  ],
+  "Q13": [
+   "public",
+   "js2",
+   "P03"
+  ],
+  "Q14": [
+   "public",
+   "js2",
+   "P04"
+  ],
+  "Q15": [
+   "public",
+   "js2",
+   "P04"
+  ],
+  "Q16": [
+   "public",
+   "js2",
+   "P04"
+  ],
+  "Q17": [
+   "public",
+   "js2",
+   "P04"
+  ],
+  "Q18": [
+   "public",
+   "js2",
+   "P05"
+  ],
+  "Q19": [
+   "public",
+   "js2",
+   "P05"
+  ],
+  "Q20": [
+   "public",
+   "js2",
+   "P05"
+  ],
+  "Q21": [
+   "public",
+   "mrr",
+   "P06"
+  ],
+  "Q22": [
+   "public",
+   "mrr",
+   "P06"
+  ],
+  "Q23": [
+   "public",
+   "mrr",
+   "P06"
+  ],
+  "Q24": [
+   "public",
+   "mrr",
+   "P07"
+  ],
+  "Q25": [
+   "public",
+   "mrr",
+   "P07"
+  ],
+  "Q26": [
+   "public",
+   "mrr",
+   "P07"
+  ],
+  "Q27": [
+   "public",
+   "attr",
+   "P08"
+  ],
+  "Q28": [
+   "public",
+   "attr",
+   "P08"
+  ],
+  "Q29": [
+   "public",
+   "attr",
+   "P08"
+  ],
+  "Q30": [
+   "public",
+   "attr",
+   "P08"
+  ],
+  "Q31": [
+   "synthetic",
+   "mfg",
+   "M01"
+  ],
+  "Q32": [
+   "synthetic",
+   "mfg",
+   "M01"
+  ],
+  "Q33": [
+   "synthetic",
+   "mfg",
+   "M01"
+  ],
+  "Q34": [
+   "synthetic",
+   "mfg",
+   "M01"
+  ],
+  "Q35": [
+   "synthetic",
+   "mfg",
+   "M01"
+  ],
+  "Q36": [
+   "synthetic",
+   "mfg",
+   "M02"
+  ],
+  "Q37": [
+   "synthetic",
+   "mfg",
+   "M02"
+  ],
+  "Q38": [
+   "synthetic",
+   "mfg",
+   "M02"
+  ],
+  "Q39": [
+   "synthetic",
+   "mfg",
+   "M02"
+  ],
+  "Q40": [
+   "synthetic",
+   "mfg",
+   "M03"
+  ],
+  "Q41": [
+   "synthetic",
+   "mfg",
+   "M03"
+  ],
+  "Q42": [
+   "synthetic",
+   "mfg",
+   "M03"
+  ],
+  "Q43": [
+   "synthetic",
+   "mfg",
+   "M03"
+  ],
+  "Q44": [
+   "synthetic",
+   "mfg",
+   "M03"
+  ],
+  "Q45": [
+   "synthetic",
+   "mfg",
+   "M04"
+  ],
+  "Q46": [
+   "synthetic",
+   "mfg",
+   "M04"
+  ],
+  "Q47": [
+   "synthetic",
+   "mfg",
+   "M04"
+  ],
+  "Q48": [
+   "synthetic",
+   "mfg",
+   "M04"
+  ],
+  "Q49": [
+   "synthetic",
+   "mfg",
+   "M05"
+  ],
+  "Q50": [
+   "synthetic",
+   "mfg",
+   "M05"
+  ],
+  "Q51": [
+   "synthetic",
+   "mfg",
+   "M05"
+  ],
+  "Q52": [
+   "synthetic",
+   "mfg",
+   "M05"
+  ],
+  "Q53": [
+   "synthetic",
+   "mfg",
+   "M06"
+  ],
+  "Q54": [
+   "synthetic",
+   "mfg",
+   "M06"
+  ],
+  "Q55": [
+   "synthetic",
+   "mfg",
+   "M06"
+  ],
+  "Q56": [
+   "synthetic",
+   "mfg",
+   "M06"
+  ],
+  "Q57": [
+   "synthetic",
+   "mfg",
+   "M06"
+  ],
+  "Q58": [
+   "synthetic",
+   "mfg",
+   "M07"
+  ],
+  "Q59": [
+   "synthetic",
+   "mfg",
+   "M07"
+  ],
+  "Q60": [
+   "synthetic",
+   "mfg",
+   "M07"
+  ]
+ },
+ "exec_errors_final": [
+  "sql|spark|2|c|Q29",
+  "sql|spark|3|a|Q30"
+ ],
+ "final_exec_error_sql": {
+  "sql|spark|2|c|Q29": "Parser Error: syntax error at or near \".\"\n\nLINE 2:     ROUND(SUM(at.forty_twenty_forty_revenue), 2) AS revenue\n                        ^",
+  "sql|spark|3|a|Q30": "Parser Error: syntax error at or near \".\"\n\nLINE 2:     ROUND(AVG(at.total_sessions), 2) AS avg_sessions\n                        ^"
+ },
+ "first_try_accuracy": {
+  "claude|a|all": 0.95,
+  "claude|a|public": 0.9556,
+  "claude|a|synthetic": 0.9444,
+  "claude|b|all": 1.0,
+  "claude|b|public": 1.0,
+  "claude|b|synthetic": 1.0,
+  "claude|c|all": 0.9778,
+  "claude|c|public": 0.9556,
+  "claude|c|synthetic": 1.0,
+  "spark|a|all": 0.7889,
+  "spark|a|public": 0.6667,
+  "spark|a|synthetic": 0.9111,
+  "spark|b|all": 0.8833,
+  "spark|b|public": 0.8222,
+  "spark|b|synthetic": 0.9444,
+  "spark|c|all": 0.9056,
+  "spark|c|public": 0.8222,
+  "spark|c|synthetic": 0.9889
+ },
+ "input_tokens_differing_across_runs": {
+  "claude|a|Q04": {
+   "1": 680,
+   "2": 1133,
+   "3": 1133
+  },
+  "claude|a|Q06": {
+   "1": 684,
+   "2": 1137,
+   "3": 1137
+  }
+ },
+ "max_open_model_prompt_tokens": {
+  "ext": 2035,
+  "sql": 1900
+ },
+ "paired_pipeline_cluster_bootstrap": {
+  "claude|b-a|all": {
+   "ci95": [
+    0.0,
+    0.0994
+   ],
+   "diff": 0.0444,
+   "n_pipelines": 15
+  },
+  "claude|b-a|public": {
+   "ci95": [
+    0.0,
+    0.1111
+   ],
+   "diff": 0.0333,
+   "n_pipelines": 8
+  },
+  "claude|b-a|synthetic": {
+   "ci95": [
+    0.0,
+    0.1333
+   ],
+   "diff": 0.0556,
+   "n_pipelines": 7
+  },
+  "claude|c-a|all": {
+   "ci95": [
+    -0.0476,
+    0.0893
+   ],
+   "diff": 0.0222,
+   "n_pipelines": 15
+  },
+  "claude|c-a|public": {
+   "ci95": [
+    -0.129,
+    0.1034
+   ],
+   "diff": -0.0111,
+   "n_pipelines": 8
+  },
+  "claude|c-a|synthetic": {
+   "ci95": [
+    0.0,
+    0.1333
+   ],
+   "diff": 0.0556,
+   "n_pipelines": 7
+  },
+  "claude|c-b|all": {
+   "ci95": [
+    -0.069,
+    0.0
+   ],
+   "diff": -0.0222,
+   "n_pipelines": 15
+  },
+  "claude|c-b|public": {
+   "ci95": [
+    -0.1379,
+    0.0
+   ],
+   "diff": -0.0444,
+   "n_pipelines": 8
+  },
+  "claude|c-b|synthetic": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "diff": 0.0,
+   "n_pipelines": 7
+  },
+  "spark|b-a|all": {
+   "ci95": [
+    0.0058,
+    0.1299
+   ],
+   "diff": 0.0667,
+   "n_pipelines": 15
+  },
+  "spark|b-a|public": {
+   "ci95": [
+    0.0556,
+    0.1975
+   ],
+   "diff": 0.1333,
+   "n_pipelines": 8
+  },
+  "spark|b-a|synthetic": {
+   "ci95": [
+    -0.0595,
+    0.086
+   ],
+   "diff": 0.0,
+   "n_pipelines": 7
+  },
+  "spark|c-a|all": {
+   "ci95": [
+    0.0219,
+    0.1525
+   ],
+   "diff": 0.0833,
+   "n_pipelines": 15
+  },
+  "spark|c-a|public": {
+   "ci95": [
+    0.0111,
+    0.2533
+   ],
+   "diff": 0.1333,
+   "n_pipelines": 8
+  },
+  "spark|c-a|synthetic": {
+   "ci95": [
+    0.0,
+    0.0805
+   ],
+   "diff": 0.0333,
+   "n_pipelines": 7
+  },
+  "spark|c-b|all": {
+   "ci95": [
+    -0.05,
+    0.0753
+   ],
+   "diff": 0.0167,
+   "n_pipelines": 15
+  },
+  "spark|c-b|public": {
+   "ci95": [
+    -0.1212,
+    0.1034
+   ],
+   "diff": 0.0,
+   "n_pipelines": 8
+  },
+  "spark|c-b|synthetic": {
+   "ci95": [
+    -0.0128,
+    0.0833
+   ],
+   "diff": 0.0333,
+   "n_pipelines": 7
+  }
+ },
+ "parse_failures": [
+  "ext|claude|2|Q17",
+  "ext|spark|1|Q58",
+  "ext|spark|3|Q40"
+ ],
+ "questions_moved": {
+  "claude|b-a|all": {
+   "questions_better": 3,
+   "questions_worse": 0
+  },
+  "claude|b-a|public": {
+   "questions_better": 1,
+   "questions_worse": 0
+  },
+  "claude|b-a|synthetic": {
+   "questions_better": 2,
+   "questions_worse": 0
+  },
+  "claude|c-a|all": {
+   "questions_better": 3,
+   "questions_worse": 2
+  },
+  "claude|c-a|public": {
+   "questions_better": 1,
+   "questions_worse": 2
+  },
+  "claude|c-a|synthetic": {
+   "questions_better": 2,
+   "questions_worse": 0
+  },
+  "claude|c-b|all": {
+   "questions_better": 0,
+   "questions_worse": 2
+  },
+  "claude|c-b|public": {
+   "questions_better": 0,
+   "questions_worse": 2
+  },
+  "claude|c-b|synthetic": {
+   "questions_better": 0,
+   "questions_worse": 0
+  },
+  "spark|b-a|all": {
+   "questions_better": 11,
+   "questions_worse": 4
+  },
+  "spark|b-a|public": {
+   "questions_better": 9,
+   "questions_worse": 1
+  },
+  "spark|b-a|synthetic": {
+   "questions_better": 2,
+   "questions_worse": 3
+  },
+  "spark|c-a|all": {
+   "questions_better": 10,
+   "questions_worse": 2
+  },
+  "spark|c-a|public": {
+   "questions_better": 8,
+   "questions_worse": 2
+  },
+  "spark|c-a|synthetic": {
+   "questions_better": 2,
+   "questions_worse": 0
+  },
+  "spark|c-b|all": {
+   "questions_better": 7,
+   "questions_worse": 4
+  },
+  "spark|c-b|public": {
+   "questions_better": 4,
+   "questions_worse": 3
+  },
+  "spark|c-b|synthetic": {
+   "questions_better": 3,
+   "questions_worse": 1
+  }
+ },
+ "rating_cost_usd": {
+  "opus": 3.4753,
+  "qwen": 0.0
+ },
+ "rating_records": {
+  "opus": 360,
+  "qwen": 360
+ },
+ "retries": {
+  "claude|a": {
+   "fixed_by_retry": 1,
+   "retried": 1
+  },
+  "claude|b": {
+   "fixed_by_retry": 0,
+   "retried": 0
+  },
+  "claude|c": {
+   "fixed_by_retry": 0,
+   "retried": 0
+  },
+  "spark|a": {
+   "fixed_by_retry": 15,
+   "retried": 16
+  },
+  "spark|b": {
+   "fixed_by_retry": 4,
+   "retried": 4
+  },
+  "spark|c": {
+   "fixed_by_retry": 4,
+   "retried": 5
+  }
+ },
+ "tokens": {
+  "claude|ext|-|official|calls": 180,
+  "claude|ext|-|official|in": 351003,
+  "claude|ext|-|official|out": 53459,
+  "claude|ext|-|probe|calls": 1,
+  "claude|ext|-|probe|in": 1741,
+  "claude|ext|-|probe|out": 205,
+  "claude|sql|a|official|calls": 181,
+  "claude|sql|a|official|in": 316026,
+  "claude|sql|a|official|out": 24460,
+  "claude|sql|b|official|calls": 180,
+  "claude|sql|b|official|in": 571561,
+  "claude|sql|b|official|out": 17644,
+  "claude|sql|c|official|calls": 180,
+  "claude|sql|c|official|in": 498177,
+  "claude|sql|c|official|out": 20012,
+  "spark|ext|-|official|calls": 180,
+  "spark|ext|-|official|in": 174333,
+  "spark|ext|-|official|out": 29490,
+  "spark|ext|-|probe|calls": 1,
+  "spark|ext|-|probe|in": 506,
+  "spark|ext|-|probe|out": 98,
+  "spark|sql|a|official|calls": 196,
+  "spark|sql|a|official|in": 112716,
+  "spark|sql|a|official|out": 9232,
+  "spark|sql|b|official|calls": 184,
+  "spark|sql|b|official|in": 244125,
+  "spark|sql|b|official|out": 8894,
+  "spark|sql|c|official|calls": 185,
+  "spark|sql|c|official|in": 231283,
+  "spark|sql|c|official|out": 9445
+ },
+ "unit_sensitivity_divided_by_100_counted_correct": "needs full mode (rows of the attribution questions are redacted in the bundle)",
+ "wrong_runs_per_question": {
+  "claude|a": {
+   "Q24": 3,
+   "Q38": 2,
+   "Q47": 3
+  },
+  "claude|b": {},
+  "claude|c": {
+   "Q28": 3,
+   "Q29": 1
+  },
+  "spark|a": {
+   "Q03": 3,
+   "Q05": 2,
+   "Q08": 3,
+   "Q10": 3,
+   "Q16": 1,
+   "Q18": 3,
+   "Q22": 1,
+   "Q23": 1,
+   "Q24": 3,
+   "Q26": 1,
+   "Q28": 2,
+   "Q30": 3,
+   "Q44": 1,
+   "Q46": 2,
+   "Q47": 1
+  },
+  "spark|b": {
+   "Q03": 2,
+   "Q05": 3,
+   "Q08": 3,
+   "Q18": 1,
+   "Q24": 2,
+   "Q30": 3,
+   "Q38": 1,
+   "Q44": 2,
+   "Q50": 1
+  },
+  "spark|c": {
+   "Q03": 3,
+   "Q05": 2,
+   "Q08": 2,
+   "Q28": 3,
+   "Q29": 1,
+   "Q30": 3,
+   "Q47": 1
+  }
+ }
+}

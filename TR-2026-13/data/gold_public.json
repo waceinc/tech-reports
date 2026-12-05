@@ -1,0 +1,2047 @@
+{
+ "pipelines": {
+  "P01": {
+   "schema": "js1",
+   "data": "public",
+   "target": "customers",
+   "files": [
+    "jaffle_shop/models/customers.sql",
+    "jaffle_shop/models/staging/stg_customers.sql",
+    "jaffle_shop/models/staging/stg_orders.sql",
+    "jaffle_shop/models/staging/stg_payments.sql"
+   ]
+  },
+  "P02": {
+   "schema": "js1",
+   "data": "public",
+   "target": "orders",
+   "files": [
+    "jaffle_shop/models/orders.sql",
+    "jaffle_shop/models/staging/stg_orders.sql",
+    "jaffle_shop/models/staging/stg_payments.sql"
+   ]
+  },
+  "P03": {
+   "schema": "js2",
+   "data": "public",
+   "target": "orders",
+   "files": [
+    "jaffle-shop/models/marts/orders.sql",
+    "jaffle-shop/models/marts/order_items.sql",
+    "jaffle-shop/models/staging/stg_orders.sql",
+    "jaffle-shop/models/staging/stg_order_items.sql",
+    "jaffle-shop/models/staging/stg_products.sql",
+    "jaffle-shop/models/staging/stg_supplies.sql",
+    "jaffle-shop/macros/cents_to_dollars.sql"
+   ]
+  },
+  "P04": {
+   "schema": "js2",
+   "data": "public",
+   "target": "customers",
+   "files": [
+    "jaffle-shop/models/marts/customers.sql",
+    "jaffle-shop/models/marts/orders.sql",
+    "jaffle-shop/models/marts/order_items.sql",
+    "jaffle-shop/models/staging/stg_customers.sql",
+    "jaffle-shop/models/staging/stg_orders.sql",
+    "jaffle-shop/models/staging/stg_order_items.sql",
+    "jaffle-shop/models/staging/stg_products.sql",
+    "jaffle-shop/models/staging/stg_supplies.sql",
+    "jaffle-shop/macros/cents_to_dollars.sql"
+   ]
+  },
+  "P05": {
+   "schema": "js2",
+   "data": "public",
+   "target": "order_items",
+   "files": [
+    "jaffle-shop/models/marts/order_items.sql",
+    "jaffle-shop/models/staging/stg_orders.sql",
+    "jaffle-shop/models/staging/stg_order_items.sql",
+    "jaffle-shop/models/staging/stg_products.sql",
+    "jaffle-shop/models/staging/stg_supplies.sql",
+    "jaffle-shop/macros/cents_to_dollars.sql"
+   ]
+  },
+  "P06": {
+   "schema": "mrr",
+   "data": "public",
+   "target": "customer_revenue_by_month",
+   "files": [
+    "mrr-playbook/models/customer_revenue_by_month.sql",
+    "mrr-playbook/models/utils/util_months.sql"
+   ]
+  },
+  "P07": {
+   "schema": "mrr",
+   "data": "public",
+   "target": "mrr",
+   "files": [
+    "mrr-playbook/models/mrr.sql",
+    "mrr-playbook/models/customer_churn_month.sql",
+    "mrr-playbook/models/customer_revenue_by_month.sql",
+    "mrr-playbook/models/utils/util_months.sql"
+   ]
+  },
+  "P08": {
+   "schema": "attr",
+   "data": "public",
+   "target": "attribution_touches",
+   "files": [
+    "attribution-playbook/models/attribution_touches.sql"
+   ]
+  },
+  "M01": {
+   "schema": "mfg",
+   "data": "synthetic",
+   "target": "daily_line_output",
+   "files": [
+    "internal_mfg/pipelines/m01_daily_line_output.sql"
+   ]
+  },
+  "M02": {
+   "schema": "mfg",
+   "data": "synthetic",
+   "target": "equipment_availability",
+   "files": [
+    "internal_mfg/pipelines/m02_equipment_availability.sql"
+   ]
+  },
+  "M03": {
+   "schema": "mfg",
+   "data": "synthetic",
+   "target": "defect_pareto",
+   "files": [
+    "internal_mfg/pipelines/m03_defect_pareto.py",
+    "internal_mfg/pipelines/m01_daily_line_output.sql"
+   ]
+  },
+  "M04": {
+   "schema": "mfg",
+   "data": "synthetic",
+   "target": "material_consumption",
+   "files": [
+    "internal_mfg/pipelines/m04_material_consumption.sql",
+    "internal_mfg/pipelines/m01_daily_line_output.sql"
+   ]
+  },
+  "M05": {
+   "schema": "mfg",
+   "data": "synthetic",
+   "target": "shift_kpi",
+   "files": [
+    "internal_mfg/pipelines/m05_shift_kpi.py",
+    "internal_mfg/pipelines/m01_daily_line_output.sql"
+   ]
+  },
+  "M06": {
+   "schema": "mfg",
+   "data": "synthetic",
+   "target": "work_order_status",
+   "files": [
+    "internal_mfg/pipelines/m06_work_order_status.sql",
+    "internal_mfg/pipelines/m01_daily_line_output.sql"
+   ]
+  },
+  "M07": {
+   "schema": "mfg",
+   "data": "synthetic",
+   "target": "supplier_quality",
+   "files": [
+    "internal_mfg/pipelines/m07_supplier_quality.sql",
+    "internal_mfg/pipelines/m01_daily_line_output.sql"
+   ]
+  }
+ },
+ "items": [
+  {
+   "qid": "Q01",
+   "pipeline": "P01",
+   "column": "customer_lifetime_value",
+   "data": "public",
+   "schema": "js1",
+   "target_table": "customers",
+   "gold": {
+    "source_tables": [
+     "raw_customers",
+     "raw_orders",
+     "raw_payments"
+    ],
+    "source_columns": [
+     "raw_customers.id",
+     "raw_orders.id",
+     "raw_orders.user_id",
+     "raw_payments.amount",
+     "raw_payments.order_id"
+    ],
+    "transformation": "payment amount converted from cents to dollars (amount / 100); payments joined to orders on order_id to find the customer; joined to customers on customer id",
+    "aggregation": "SUM of payment amounts per customer (all payment methods, all order statuses)"
+   },
+   "question": "What is the lifetime value in dollars of the customer with the highest lifetime value?",
+   "gold_sql": "select max(customer_lifetime_value) from js1.customers",
+   "gold_result": [
+    [
+     "99.0"
+    ]
+   ]
+  },
+  {
+   "qid": "Q02",
+   "pipeline": "P01",
+   "column": "number_of_orders",
+   "data": "public",
+   "schema": "js1",
+   "target_table": "customers",
+   "gold": {
+    "source_tables": [
+     "raw_customers",
+     "raw_orders"
+    ],
+    "source_columns": [
+     "raw_customers.id",
+     "raw_orders.id",
+     "raw_orders.user_id"
+    ],
+    "transformation": "orders joined to customers on customer id; no status filter",
+    "aggregation": "COUNT of order ids per customer"
+   },
+   "question": "How many customers have placed more than 2 orders?",
+   "gold_sql": "select count(*) from js1.customers where number_of_orders > 2",
+   "gold_result": [
+    [
+     "6"
+    ]
+   ]
+  },
+  {
+   "qid": "Q03",
+   "pipeline": "P01",
+   "column": "first_order",
+   "data": "public",
+   "schema": "js1",
+   "target_table": "customers",
+   "gold": {
+    "source_tables": [
+     "raw_customers",
+     "raw_orders"
+    ],
+    "source_columns": [
+     "raw_customers.id",
+     "raw_orders.order_date",
+     "raw_orders.user_id"
+    ],
+    "transformation": "order_date of the customer's orders; joined to customers on customer id",
+    "aggregation": "MIN(order_date) per customer"
+   },
+   "question": "In which month (format YYYY-MM) did the largest number of customers place their first order?",
+   "gold_sql": "select strftime(first_order, '%Y-%m') from js1.customers where first_order is not null group by 1 order by count(*) desc limit 1",
+   "gold_result": [
+    [
+     "2018-01"
+    ]
+   ]
+  },
+  {
+   "qid": "Q04",
+   "pipeline": "P01",
+   "column": "most_recent_order",
+   "data": "public",
+   "schema": "js1",
+   "target_table": "customers",
+   "gold": {
+    "source_tables": [
+     "raw_customers",
+     "raw_orders"
+    ],
+    "source_columns": [
+     "raw_customers.id",
+     "raw_orders.order_date",
+     "raw_orders.user_id"
+    ],
+    "transformation": "order_date of the customer's orders; joined to customers on customer id",
+    "aggregation": "MAX(order_date) per customer"
+   },
+   "question": "How many customers placed their most recent order in April 2018?",
+   "gold_sql": "select count(*) from js1.customers where most_recent_order >= date '2018-04-01' and most_recent_order < date '2018-05-01'",
+   "gold_result": [
+    [
+     "8"
+    ]
+   ]
+  },
+  {
+   "qid": "Q05",
+   "pipeline": "P02",
+   "column": "amount",
+   "data": "public",
+   "schema": "js1",
+   "target_table": "orders",
+   "gold": {
+    "source_tables": [
+     "raw_orders",
+     "raw_payments"
+    ],
+    "source_columns": [
+     "raw_orders.id",
+     "raw_payments.amount",
+     "raw_payments.order_id"
+    ],
+    "transformation": "payment amount converted from cents to dollars (amount / 100); order payments left-joined to orders on order_id",
+    "aggregation": "SUM of payment amounts per order over all payment methods"
+   },
+   "question": "What is the average paid amount per order in dollars, over orders that have payments? Round to 2 decimals.",
+   "gold_sql": "select round(avg(amount), 2) from js1.orders where amount is not null",
+   "gold_result": [
+    [
+     "16.89"
+    ]
+   ]
+  },
+  {
+   "qid": "Q06",
+   "pipeline": "P02",
+   "column": "credit_card_amount",
+   "data": "public",
+   "schema": "js1",
+   "target_table": "orders",
+   "gold": {
+    "source_tables": [
+     "raw_orders",
+     "raw_payments"
+    ],
+    "source_columns": [
+     "raw_orders.id",
+     "raw_payments.amount",
+     "raw_payments.order_id",
+     "raw_payments.payment_method"
+    ],
+    "transformation": "amount converted from cents to dollars; CASE payment_method = 'credit_card' THEN amount ELSE 0; joined to orders on order_id",
+    "aggregation": "SUM per order"
+   },
+   "question": "What total amount in dollars was paid by credit card on completed orders?",
+   "gold_sql": "select sum(credit_card_amount) from js1.orders where status = 'completed'",
+   "gold_result": [
+    [
+     "627.0"
+    ]
+   ]
+  },
+  {
+   "qid": "Q07",
+   "pipeline": "P02",
+   "column": "coupon_amount",
+   "data": "public",
+   "schema": "js1",
+   "target_table": "orders",
+   "gold": {
+    "source_tables": [
+     "raw_orders",
+     "raw_payments"
+    ],
+    "source_columns": [
+     "raw_orders.id",
+     "raw_payments.amount",
+     "raw_payments.order_id",
+     "raw_payments.payment_method"
+    ],
+    "transformation": "amount converted from cents to dollars; CASE payment_method = 'coupon' THEN amount ELSE 0; joined to orders on order_id",
+    "aggregation": "SUM per order"
+   },
+   "question": "How many orders were paid at least partly with a coupon?",
+   "gold_sql": "select count(*) from js1.orders where coupon_amount > 0",
+   "gold_result": [
+    [
+     "13"
+    ]
+   ]
+  },
+  {
+   "qid": "Q08",
+   "pipeline": "P02",
+   "column": "status",
+   "data": "public",
+   "schema": "js1",
+   "target_table": "orders",
+   "gold": {
+    "source_tables": [
+     "raw_orders"
+    ],
+    "source_columns": [
+     "raw_orders.status"
+    ],
+    "transformation": "passed through unchanged from the raw orders table",
+    "aggregation": "none"
+   },
+   "question": "How many orders have been returned or are waiting for a return?",
+   "gold_sql": "select count(*) from js1.orders where status in ('returned', 'return_pending')",
+   "gold_result": [
+    [
+     "6"
+    ]
+   ]
+  },
+  {
+   "qid": "Q09",
+   "pipeline": "P03",
+   "column": "order_total",
+   "data": "public",
+   "schema": "js2",
+   "target_table": "orders",
+   "gold": {
+    "source_tables": [
+     "raw_orders"
+    ],
+    "source_columns": [
+     "raw_orders.order_total"
+    ],
+    "transformation": "converted from cents to dollars ((order_total / 100) as numeric(16,2)); includes tax",
+    "aggregation": "none"
+   },
+   "question": "What was the total order revenue including tax, in dollars, for orders placed in the first quarter of 2025?",
+   "gold_sql": "select sum(order_total) from js2.orders where ordered_at >= date '2025-01-01' and ordered_at < date '2025-04-01'",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "965d357746c4a5352b26d657718e204e181ac8cf744aeca5763cfe72764ba77f",
+    "sha256_sorted": "965d357746c4a5352b26d657718e204e181ac8cf744aeca5763cfe72764ba77f",
+    "sha256_normalized": "8c7c1e3667d3a31e40ca46eaa238612c3f84ed43a34ced69236a79ff08be5f03"
+   }
+  },
+  {
+   "qid": "Q10",
+   "pipeline": "P03",
+   "column": "order_cost",
+   "data": "public",
+   "schema": "js2",
+   "target_table": "orders",
+   "gold": {
+    "source_tables": [
+     "raw_items",
+     "raw_orders",
+     "raw_supplies"
+    ],
+    "source_columns": [
+     "raw_items.order_id",
+     "raw_items.sku",
+     "raw_orders.id",
+     "raw_supplies.cost",
+     "raw_supplies.sku"
+    ],
+    "transformation": "supply cost converted from cents to dollars; per product the costs of all its supplies are summed; that per-product cost is attached to every order item of the product (join on sku); items joined to orders on order_id",
+    "aggregation": "SUM over the order's items of the per-product supply cost"
+   },
+   "question": "What is the average supply cost per order in dollars? Round to 2 decimals.",
+   "gold_sql": "select round(avg(order_cost), 2) from js2.orders",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "ec0dcca4be2a890968695f3d7a8f071a4c4d727c1b9c9c1ba50cc2de3473d971",
+    "sha256_sorted": "ec0dcca4be2a890968695f3d7a8f071a4c4d727c1b9c9c1ba50cc2de3473d971",
+    "sha256_normalized": "ec0dcca4be2a890968695f3d7a8f071a4c4d727c1b9c9c1ba50cc2de3473d971"
+   }
+  },
+  {
+   "qid": "Q11",
+   "pipeline": "P03",
+   "column": "order_items_subtotal",
+   "data": "public",
+   "schema": "js2",
+   "target_table": "orders",
+   "gold": {
+    "source_tables": [
+     "raw_items",
+     "raw_orders",
+     "raw_products"
+    ],
+    "source_columns": [
+     "raw_items.order_id",
+     "raw_items.sku",
+     "raw_orders.id",
+     "raw_products.price",
+     "raw_products.sku"
+    ],
+    "transformation": "product price converted from cents to dollars; each order item joined to its product on sku; items joined to orders on order_id",
+    "aggregation": "SUM of item product prices per order"
+   },
+   "question": "What is the largest sum of item prices (before tax) of a single order, in dollars?",
+   "gold_sql": "select max(order_items_subtotal) from js2.orders",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "053864d91a09b4494868f6452cdc71056b45091e96ff9896d5860ccb042aee00",
+    "sha256_sorted": "053864d91a09b4494868f6452cdc71056b45091e96ff9896d5860ccb042aee00",
+    "sha256_normalized": "e8864378654a00afdeac012ed7d28aec98eccf0460805671fd920b3e45fc099a"
+   }
+  },
+  {
+   "qid": "Q12",
+   "pipeline": "P03",
+   "column": "is_drink_order",
+   "data": "public",
+   "schema": "js2",
+   "target_table": "orders",
+   "gold": {
+    "source_tables": [
+     "raw_items",
+     "raw_orders",
+     "raw_products"
+    ],
+    "source_columns": [
+     "raw_items.order_id",
+     "raw_items.sku",
+     "raw_orders.id",
+     "raw_products.sku",
+     "raw_products.type"
+    ],
+    "transformation": "item is a drink when product type = 'beverage'; the order is a drink order when its count of drink items > 0",
+    "aggregation": "SUM of drink-item flags per order, then > 0"
+   },
+   "question": "What percentage of orders contain at least one drink? Round to 1 decimal.",
+   "gold_sql": "select round(100.0 * count(*) filter (where is_drink_order) / count(*), 1) from js2.orders",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "9f4d8d604441aa28f921ab046cf7357a3f17ba337997932df2b6b5dbebf14be1",
+    "sha256_sorted": "9f4d8d604441aa28f921ab046cf7357a3f17ba337997932df2b6b5dbebf14be1",
+    "sha256_normalized": "72269cf56e4c484d4ee563df65880d9555a1a2153264055b38c39388516a518e"
+   }
+  },
+  {
+   "qid": "Q13",
+   "pipeline": "P03",
+   "column": "customer_order_number",
+   "data": "public",
+   "schema": "js2",
+   "target_table": "orders",
+   "gold": {
+    "source_tables": [
+     "raw_orders"
+    ],
+    "source_columns": [
+     "raw_orders.customer",
+     "raw_orders.ordered_at"
+    ],
+    "transformation": "ordered_at truncated to day; orders numbered within each customer by ordered_at ascending",
+    "aggregation": "window ROW_NUMBER() partitioned by customer ordered by ordered_at"
+   },
+   "question": "How many orders were the customer's third order?",
+   "gold_sql": "select count(*) from js2.orders where customer_order_number = 3",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "0a46858f023bb280be27a4b9ca4e819c6dcc8cf059a6cfff99b4dbcffaa35e99",
+    "sha256_sorted": "0a46858f023bb280be27a4b9ca4e819c6dcc8cf059a6cfff99b4dbcffaa35e99",
+    "sha256_normalized": "f3498c21f934cb9169807a0a2ddd840490d5f5a1f793608129bfc4c43968b3c7"
+   }
+  },
+  {
+   "qid": "Q14",
+   "pipeline": "P04",
+   "column": "lifetime_spend",
+   "data": "public",
+   "schema": "js2",
+   "target_table": "customers",
+   "gold": {
+    "source_tables": [
+     "raw_customers",
+     "raw_orders"
+    ],
+    "source_columns": [
+     "raw_customers.id",
+     "raw_orders.customer",
+     "raw_orders.order_total"
+    ],
+    "transformation": "order_total converted from cents to dollars (includes tax); orders joined to customers on customer id",
+    "aggregation": "SUM of order totals per customer"
+   },
+   "question": "Which customer has the highest lifetime spend including tax? Return the customer_id and the amount in dollars.",
+   "gold_sql": "select customer_id, lifetime_spend from js2.customers order by lifetime_spend desc, customer_id limit 1",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "a34446a2e4ebd663a43ec987d4da1c697bbef640f47bd79d2e2d3e7e52c462dd",
+    "sha256_sorted": "a34446a2e4ebd663a43ec987d4da1c697bbef640f47bd79d2e2d3e7e52c462dd",
+    "sha256_normalized": "8d7ced8a425013d518ce6aeabbe1ff0bcdc12e7fd906143a524ddde7fd3f3f1f"
+   }
+  },
+  {
+   "qid": "Q15",
+   "pipeline": "P04",
+   "column": "lifetime_spend_pretax",
+   "data": "public",
+   "schema": "js2",
+   "target_table": "customers",
+   "gold": {
+    "source_tables": [
+     "raw_customers",
+     "raw_orders"
+    ],
+    "source_columns": [
+     "raw_customers.id",
+     "raw_orders.customer",
+     "raw_orders.subtotal"
+    ],
+    "transformation": "order subtotal converted from cents to dollars (excludes tax); orders joined to customers on customer id",
+    "aggregation": "SUM of order subtotals per customer"
+   },
+   "question": "What is the total pre-tax spend in dollars of all returning customers?",
+   "gold_sql": "select sum(lifetime_spend_pretax) from js2.customers where customer_type = 'returning'",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "86f4fd3f9cc9f2cc2dff124c6295b16e64614daf21a3f9c3716a85809980bf26",
+    "sha256_sorted": "86f4fd3f9cc9f2cc2dff124c6295b16e64614daf21a3f9c3716a85809980bf26",
+    "sha256_normalized": "a84fdff5468f1effb232df3a1ba4239931e15191894882f18cd85b84e35f1d53"
+   }
+  },
+  {
+   "qid": "Q16",
+   "pipeline": "P04",
+   "column": "customer_type",
+   "data": "public",
+   "schema": "js2",
+   "target_table": "customers",
+   "gold": {
+    "source_tables": [
+     "raw_customers",
+     "raw_orders"
+    ],
+    "source_columns": [
+     "raw_customers.id",
+     "raw_orders.customer",
+     "raw_orders.id"
+    ],
+    "transformation": "'returning' when the customer has more than one distinct order, otherwise 'new' (also 'new' when the customer has no orders)",
+    "aggregation": "COUNT(DISTINCT order id) per customer, compared with 1"
+   },
+   "question": "How many customers are new customers rather than returning customers?",
+   "gold_sql": "select count(*) from js2.customers where customer_type = 'new'",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "014afbc8098059d0f243b9b825be43093cbc76679daf7fe4d26f765933b55f46",
+    "sha256_sorted": "014afbc8098059d0f243b9b825be43093cbc76679daf7fe4d26f765933b55f46",
+    "sha256_normalized": "490144ef4f1999c314b0a32047c88bc7edfa77773d5eb18f72a86867630559e3"
+   }
+  },
+  {
+   "qid": "Q17",
+   "pipeline": "P04",
+   "column": "count_lifetime_orders",
+   "data": "public",
+   "schema": "js2",
+   "target_table": "customers",
+   "gold": {
+    "source_tables": [
+     "raw_customers",
+     "raw_orders"
+    ],
+    "source_columns": [
+     "raw_customers.id",
+     "raw_orders.customer",
+     "raw_orders.id"
+    ],
+    "transformation": "orders joined to customers on customer id",
+    "aggregation": "COUNT(DISTINCT order id) per customer"
+   },
+   "question": "What is the average number of lifetime orders per customer? Round to 2 decimals.",
+   "gold_sql": "select round(avg(count_lifetime_orders), 2) from js2.customers",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "1738780c8f24a6252b2ae82b0079d62ec9d21a844a46e684e754f26db5670269",
+    "sha256_sorted": "1738780c8f24a6252b2ae82b0079d62ec9d21a844a46e684e754f26db5670269",
+    "sha256_normalized": "1738780c8f24a6252b2ae82b0079d62ec9d21a844a46e684e754f26db5670269"
+   }
+  },
+  {
+   "qid": "Q18",
+   "pipeline": "P05",
+   "column": "supply_cost",
+   "data": "public",
+   "schema": "js2",
+   "target_table": "order_items",
+   "gold": {
+    "source_tables": [
+     "raw_items",
+     "raw_supplies"
+    ],
+    "source_columns": [
+     "raw_items.sku",
+     "raw_supplies.cost",
+     "raw_supplies.sku"
+    ],
+    "transformation": "supply cost converted from cents to dollars; all supplies of the product summed; attached to each order item by sku",
+    "aggregation": "SUM of supply costs per product"
+   },
+   "question": "What is the total supply cost in dollars of all sold items of product JAF-001?",
+   "gold_sql": "select sum(supply_cost) from js2.order_items where product_id = 'JAF-001'",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "12b4725f70b9d9e10138150ec6e09cf1c153d9e09680be96e50b50a194663e1a",
+    "sha256_sorted": "12b4725f70b9d9e10138150ec6e09cf1c153d9e09680be96e50b50a194663e1a",
+    "sha256_normalized": "4d2892bcdf04f5bfdcd9a903853d784e0572f1ae292b6b9b42e0ad0238ad17f2"
+   }
+  },
+  {
+   "qid": "Q19",
+   "pipeline": "P05",
+   "column": "product_price",
+   "data": "public",
+   "schema": "js2",
+   "target_table": "order_items",
+   "gold": {
+    "source_tables": [
+     "raw_items",
+     "raw_products"
+    ],
+    "source_columns": [
+     "raw_items.sku",
+     "raw_products.price",
+     "raw_products.sku"
+    ],
+    "transformation": "product price converted from cents to dollars; attached to each order item by sku",
+    "aggregation": "none"
+   },
+   "question": "What is the average price in dollars of the items sold? Round to 2 decimals.",
+   "gold_sql": "select round(avg(product_price), 2) from js2.order_items",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "23cbf2c2a88921515fb8ce6119c8b377705c01c3dd1fd8fc94369cf0671d5df5",
+    "sha256_sorted": "23cbf2c2a88921515fb8ce6119c8b377705c01c3dd1fd8fc94369cf0671d5df5",
+    "sha256_normalized": "23cbf2c2a88921515fb8ce6119c8b377705c01c3dd1fd8fc94369cf0671d5df5"
+   }
+  },
+  {
+   "qid": "Q20",
+   "pipeline": "P05",
+   "column": "is_food_item",
+   "data": "public",
+   "schema": "js2",
+   "target_table": "order_items",
+   "gold": {
+    "source_tables": [
+     "raw_items",
+     "raw_products"
+    ],
+    "source_columns": [
+     "raw_items.sku",
+     "raw_products.sku",
+     "raw_products.type"
+    ],
+    "transformation": "true when product type = 'jaffle' (coalesced to false); attached to each order item by sku",
+    "aggregation": "none"
+   },
+   "question": "How many food items were sold in total?",
+   "gold_sql": "select count(*) from js2.order_items where is_food_item",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "bfb7f60e1c4258acfe674ec89639ebe30cc4f88db37a40393d3f6108097dd83b",
+    "sha256_sorted": "bfb7f60e1c4258acfe674ec89639ebe30cc4f88db37a40393d3f6108097dd83b",
+    "sha256_normalized": "52d5441643c9bbf1c9b7ef96dd2911a326fc7d6582e02c688657f4e7f2077364"
+   }
+  },
+  {
+   "qid": "Q21",
+   "pipeline": "P06",
+   "column": "mrr",
+   "data": "public",
+   "schema": "mrr",
+   "target_table": "customer_revenue_by_month",
+   "gold": {
+    "source_tables": [
+     "subscription_periods"
+    ],
+    "source_columns": [
+     "subscription_periods.customer_id",
+     "subscription_periods.end_date",
+     "subscription_periods.monthly_amount",
+     "subscription_periods.start_date"
+    ],
+    "transformation": "one row per customer per month from the month of the customer's first start_date up to (excluding) the month of the last end_date, using a month spine; value = monthly_amount of the subscription period covering the month (start_date <= month < end_date or end_date null), else 0",
+    "aggregation": "none (one row per customer-month)"
+   },
+   "question": "What was the total MRR in dollars in January 2019?",
+   "gold_sql": "select sum(mrr) from mrr.customer_revenue_by_month where date_month = date '2019-01-01'",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "a1b4bbd94cd4e2d5b8f86ef7cbe4fbc73c65619878f09257d7d3d31bd600ec2d",
+    "sha256_sorted": "a1b4bbd94cd4e2d5b8f86ef7cbe4fbc73c65619878f09257d7d3d31bd600ec2d",
+    "sha256_normalized": "8bf9dd88fbb7d4936a105b4e39b5144f5352137652849578d136c124c2cf06cb"
+   }
+  },
+  {
+   "qid": "Q22",
+   "pipeline": "P06",
+   "column": "is_active",
+   "data": "public",
+   "schema": "mrr",
+   "target_table": "customer_revenue_by_month",
+   "gold": {
+    "source_tables": [
+     "subscription_periods"
+    ],
+    "source_columns": [
+     "subscription_periods.customer_id",
+     "subscription_periods.end_date",
+     "subscription_periods.monthly_amount",
+     "subscription_periods.start_date"
+    ],
+    "transformation": "true when the customer-month mrr > 0",
+    "aggregation": "none"
+   },
+   "question": "How many customers were paying in March 2019?",
+   "gold_sql": "select count(*) from mrr.customer_revenue_by_month where date_month = date '2019-03-01' and is_active",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "4d2f104772b587ea7e49ba3a19af0debbbc40613a63f0f1552b2ebec4005618a",
+    "sha256_sorted": "4d2f104772b587ea7e49ba3a19af0debbbc40613a63f0f1552b2ebec4005618a",
+    "sha256_normalized": "ef2643cf3a00365a9b8cbc290bb0646c642db506b757088674bbd6573ec97bb5"
+   }
+  },
+  {
+   "qid": "Q23",
+   "pipeline": "P06",
+   "column": "first_active_month",
+   "data": "public",
+   "schema": "mrr",
+   "target_table": "customer_revenue_by_month",
+   "gold": {
+    "source_tables": [
+     "subscription_periods"
+    ],
+    "source_columns": [
+     "subscription_periods.customer_id",
+     "subscription_periods.end_date",
+     "subscription_periods.monthly_amount",
+     "subscription_periods.start_date"
+    ],
+    "transformation": "earliest month in which the customer had mrr > 0",
+    "aggregation": "window MIN(date_month) over the customer where active"
+   },
+   "question": "How many customers had their first paying month in 2018?",
+   "gold_sql": "select count(distinct customer_id) from mrr.customer_revenue_by_month where year(first_active_month) = 2018",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "ea2631a70a6a805cad0bde0d7a70a78ad540413b4034ad2b4572aa21ae9c76b1",
+    "sha256_sorted": "ea2631a70a6a805cad0bde0d7a70a78ad540413b4034ad2b4572aa21ae9c76b1",
+    "sha256_normalized": "f4d31f46e3378020d2d9e4f9ca9e53e17f2d74bba3455ea145d728c7f3fc64c5"
+   }
+  },
+  {
+   "qid": "Q24",
+   "pipeline": "P07",
+   "column": "change_category",
+   "data": "public",
+   "schema": "mrr",
+   "target_table": "mrr",
+   "gold": {
+    "source_tables": [
+     "subscription_periods"
+    ],
+    "source_columns": [
+     "subscription_periods.customer_id",
+     "subscription_periods.end_date",
+     "subscription_periods.monthly_amount",
+     "subscription_periods.start_date"
+    ],
+    "transformation": "customer-month rows plus one churn row (mrr 0, inactive) in the month after the last active month; compared with the previous month: 'new' in first active month, 'churn' when inactive after active, 'reactivation' when active after inactive, 'upgrade' / 'downgrade' by sign of mrr change",
+    "aggregation": "window LAG per customer ordered by month"
+   },
+   "question": "How many customer churn events happened in 2019?",
+   "gold_sql": "select count(*) from mrr.mrr where change_category = 'churn' and year(date_month) = 2019",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "33fdc0a477a12b4425b00ffe9070e7a8c57a9b215ff1718d6fcb47a4ee055a2c",
+    "sha256_sorted": "33fdc0a477a12b4425b00ffe9070e7a8c57a9b215ff1718d6fcb47a4ee055a2c",
+    "sha256_normalized": "3c4716668ff20b5760d607ca8e01934bfffd355eade884413e10b4147baf3e80"
+   }
+  },
+  {
+   "qid": "Q25",
+   "pipeline": "P07",
+   "column": "renewal_amount",
+   "data": "public",
+   "schema": "mrr",
+   "target_table": "mrr",
+   "gold": {
+    "source_tables": [
+     "subscription_periods"
+    ],
+    "source_columns": [
+     "subscription_periods.customer_id",
+     "subscription_periods.end_date",
+     "subscription_periods.monthly_amount",
+     "subscription_periods.start_date"
+    ],
+    "transformation": "LEAST(mrr, previous month mrr) including the appended churn rows",
+    "aggregation": "window LAG per customer ordered by month"
+   },
+   "question": "What is the total renewal amount in dollars across all months of 2019?",
+   "gold_sql": "select sum(renewal_amount) from mrr.mrr where year(date_month) = 2019",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "a706c49cb4d8ed9f3e6dcd421f06912e6c7ab4524dd0348791987738507ff4fb",
+    "sha256_sorted": "a706c49cb4d8ed9f3e6dcd421f06912e6c7ab4524dd0348791987738507ff4fb",
+    "sha256_normalized": "578e59f07c871a710bb653856f74a6bd22efddff215f356c6fa6323d37ccf30b"
+   }
+  },
+  {
+   "qid": "Q26",
+   "pipeline": "P07",
+   "column": "mrr_change",
+   "data": "public",
+   "schema": "mrr",
+   "target_table": "mrr",
+   "gold": {
+    "source_tables": [
+     "subscription_periods"
+    ],
+    "source_columns": [
+     "subscription_periods.customer_id",
+     "subscription_periods.end_date",
+     "subscription_periods.monthly_amount",
+     "subscription_periods.start_date"
+    ],
+    "transformation": "mrr minus previous month mrr (previous defaults to 0), including the appended churn rows",
+    "aggregation": "window LAG per customer ordered by month"
+   },
+   "question": "What was the net change in MRR in dollars in June 2019?",
+   "gold_sql": "select sum(mrr_change) from mrr.mrr where date_month = date '2019-06-01'",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "53b6b7d97e6b20b45cfb5ebd524ff2d5310815b70d5740ea4bd01ce0dcc7167e",
+    "sha256_sorted": "53b6b7d97e6b20b45cfb5ebd524ff2d5310815b70d5740ea4bd01ce0dcc7167e",
+    "sha256_normalized": "24fec0437eff7728d111aaadea37470f5ff0746e3c803f746bb8a64b5921fa7b"
+   }
+  },
+  {
+   "qid": "Q27",
+   "pipeline": "P08",
+   "column": "linear_revenue",
+   "data": "public",
+   "schema": "attr",
+   "target_table": "attribution_touches",
+   "gold": {
+    "source_tables": [
+     "customer_conversions",
+     "sessions"
+    ],
+    "source_columns": [
+     "customer_conversions.converted_at",
+     "customer_conversions.customer_id",
+     "customer_conversions.revenue",
+     "sessions.customer_id",
+     "sessions.started_at"
+    ],
+    "transformation": "sessions joined to the customer's conversion; only sessions started within 30 days before the conversion; revenue x (1 / number of such sessions)",
+    "aggregation": "window COUNT(*) per customer"
+   },
+   "question": "Under linear attribution, how much revenue in dollars is credited to utm_source facebook_ads? Round to 2 decimals.",
+   "gold_sql": "select round(sum(linear_revenue), 2) from attr.attribution_touches where utm_source = 'facebook_ads'",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "f522692792f8ab3c8cdc8fb22e20ab4e491e3ff63e5106d26bdca5dab1d90223",
+    "sha256_sorted": "f522692792f8ab3c8cdc8fb22e20ab4e491e3ff63e5106d26bdca5dab1d90223",
+    "sha256_normalized": "f522692792f8ab3c8cdc8fb22e20ab4e491e3ff63e5106d26bdca5dab1d90223"
+   }
+  },
+  {
+   "qid": "Q28",
+   "pipeline": "P08",
+   "column": "first_touch_revenue",
+   "data": "public",
+   "schema": "attr",
+   "target_table": "attribution_touches",
+   "gold": {
+    "source_tables": [
+     "customer_conversions",
+     "sessions"
+    ],
+    "source_columns": [
+     "customer_conversions.converted_at",
+     "customer_conversions.customer_id",
+     "customer_conversions.revenue",
+     "sessions.customer_id",
+     "sessions.started_at"
+    ],
+    "transformation": "sessions within 30 days before conversion; full revenue to the first session by started_at, 0 to others",
+    "aggregation": "window ROW_NUMBER per customer ordered by started_at"
+   },
+   "question": "Under first-touch attribution, which utm_source receives the most revenue? Return the source and the amount in dollars.",
+   "gold_sql": "select utm_source, sum(first_touch_revenue) from attr.attribution_touches group by 1 order by 2 desc, 1 limit 1",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "d2085aaf69db5bf98147f799b494a8b0088b7f6e8a3d76f0e1d6086a29d994fe",
+    "sha256_sorted": "d2085aaf69db5bf98147f799b494a8b0088b7f6e8a3d76f0e1d6086a29d994fe",
+    "sha256_normalized": "614d7ce8fb84c406a6497ee11be5c9289c6a85de5faac0593bf19f7a3fc1eecd"
+   }
+  },
+  {
+   "qid": "Q29",
+   "pipeline": "P08",
+   "column": "forty_twenty_forty_revenue",
+   "data": "public",
+   "schema": "attr",
+   "target_table": "attribution_touches",
+   "gold": {
+    "source_tables": [
+     "customer_conversions",
+     "sessions"
+    ],
+    "source_columns": [
+     "customer_conversions.converted_at",
+     "customer_conversions.customer_id",
+     "customer_conversions.revenue",
+     "sessions.customer_id",
+     "sessions.started_at"
+    ],
+    "transformation": "sessions within 30 days before conversion; 1 session = 100%, 2 sessions = 50/50, otherwise 40% first, 40% last, 20% split over the middle sessions; revenue x share",
+    "aggregation": "window COUNT and ROW_NUMBER per customer"
+   },
+   "question": "Under 40-20-40 attribution, how much revenue in dollars is credited to utm_medium paid_social? Round to 2 decimals.",
+   "gold_sql": "select round(sum(forty_twenty_forty_revenue), 2) from attr.attribution_touches where utm_medium = 'paid_social'",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "086bced9d69c645ce1219aa9649ffed0f19ae5dc246b96435422226afafca766",
+    "sha256_sorted": "086bced9d69c645ce1219aa9649ffed0f19ae5dc246b96435422226afafca766",
+    "sha256_normalized": "c4c14be3bdb4d2a017c5fe0097bca72fe5b15202b5fc935d2345fe3480c3d15f"
+   }
+  },
+  {
+   "qid": "Q30",
+   "pipeline": "P08",
+   "column": "total_sessions",
+   "data": "public",
+   "schema": "attr",
+   "target_table": "attribution_touches",
+   "gold": {
+    "source_tables": [
+     "customer_conversions",
+     "sessions"
+    ],
+    "source_columns": [
+     "customer_conversions.converted_at",
+     "customer_conversions.customer_id",
+     "sessions.customer_id",
+     "sessions.started_at"
+    ],
+    "transformation": "number of the customer's sessions that started within 30 days before the conversion",
+    "aggregation": "window COUNT(*) per customer"
+   },
+   "question": "On average, how many sessions did a converting customer have in the 30 days before converting? Round to 2 decimals.",
+   "gold_sql": "select round(avg(t), 2) from (select customer_id, max(total_sessions) t from attr.attribution_touches group by 1)",
+   "gold_result": null,
+   "gold_result_redacted": {
+    "n_rows": 1,
+    "sha256_exact": "8a948bb7e9c893b73ecffdbaf0fbcae8f59006228f232e9424f21c03fa3284af",
+    "sha256_sorted": "8a948bb7e9c893b73ecffdbaf0fbcae8f59006228f232e9424f21c03fa3284af",
+    "sha256_normalized": "8a948bb7e9c893b73ecffdbaf0fbcae8f59006228f232e9424f21c03fa3284af"
+   }
+  },
+  {
+   "qid": "Q31",
+   "pipeline": "M01",
+   "column": "prod_date",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "daily_line_output",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_equipment.line_code",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.ts_utc"
+    ],
+    "transformation": "local time = ts_utc + 9 hours; production day = local time minus 6 hours, cast to date (day starts 06:00 local); only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false)",
+    "aggregation": "GROUP BY key (line_code, prod_date)"
+   },
+   "question": "On which production date did line L1 produce the most good units?",
+   "gold_sql": "select prod_date from mfg.daily_line_output where line_code = 'L1' order by good_units desc, prod_date limit 1",
+   "gold_result": [
+    [
+     "2026-09-26"
+    ]
+   ]
+  },
+  {
+   "qid": "Q32",
+   "pipeline": "M01",
+   "column": "good_units",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "daily_line_output",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_equipment.line_code",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.good_qty",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.ts_utc"
+    ],
+    "transformation": "only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false); grouped by line and production day (local time = ts_utc + 9 hours; production day = local time minus 6 hours, cast to date (day starts 06:00 local))",
+    "aggregation": "SUM(good_qty) per line per production day"
+   },
+   "question": "How many good units did line L2 produce on production day 2026-09-15?",
+   "gold_sql": "select good_units from mfg.daily_line_output where line_code = 'L2' and prod_date = date '2026-09-15'",
+   "gold_result": [
+    [
+     "656"
+    ]
+   ]
+  },
+  {
+   "qid": "Q33",
+   "pipeline": "M01",
+   "column": "ng_units",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "daily_line_output",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_equipment.line_code",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.ng_qty",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.ts_utc"
+    ],
+    "transformation": "only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false); grouped by line and production day (local time = ts_utc + 9 hours; production day = local time minus 6 hours, cast to date (day starts 06:00 local))",
+    "aggregation": "SUM(ng_qty) per line per production day"
+   },
+   "question": "How many NG units did line L3 produce in September 2026 production days?",
+   "gold_sql": "select sum(ng_units) from mfg.daily_line_output where line_code = 'L3' and prod_date between date '2026-09-01' and date '2026-09-30'",
+   "gold_result": [
+    [
+     "875"
+    ]
+   ]
+  },
+  {
+   "qid": "Q34",
+   "pipeline": "M01",
+   "column": "yield_pct",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "daily_line_output",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_equipment.line_code",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.good_qty",
+     "raw_prod_events.ng_qty",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.ts_utc"
+    ],
+    "transformation": "only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false); 100 x good / (good + ng), rounded to 1 decimal",
+    "aggregation": "SUM(good_qty) and SUM(ng_qty) per line per production day"
+   },
+   "question": "What was line L1's yield percentage on production day 2026-10-01?",
+   "gold_sql": "select yield_pct from mfg.daily_line_output where line_code = 'L1' and prod_date = date '2026-10-01'",
+   "gold_result": [
+    [
+     "96.3"
+    ]
+   ]
+  },
+  {
+   "qid": "Q35",
+   "pipeline": "M01",
+   "column": "avg_cycle_s",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "daily_line_output",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_equipment.line_code",
+     "raw_prod_events.cycle_ms",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.ts_utc"
+    ],
+    "transformation": "only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false); cycle_ms / 1000 (milliseconds to seconds), rounded to 2 decimals",
+    "aggregation": "AVG(cycle_ms) per line per production day"
+   },
+   "question": "What was the average cycle time in seconds on line L2 on production day 2026-09-20?",
+   "gold_sql": "select avg_cycle_s from mfg.daily_line_output where line_code = 'L2' and prod_date = date '2026-09-20'",
+   "gold_result": [
+    [
+     "17.86"
+    ]
+   ]
+  },
+  {
+   "qid": "Q36",
+   "pipeline": "M02",
+   "column": "planned_minutes",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "equipment_availability",
+   "gold": {
+    "source_tables": [
+     "raw_downtime",
+     "raw_equipment"
+    ],
+    "source_columns": [
+     "raw_downtime.end_utc",
+     "raw_downtime.equip_id",
+     "raw_downtime.is_planned",
+     "raw_downtime.start_utc",
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual"
+    ],
+    "transformation": "1440 minus planned stop minutes (end_utc - start_utc for is_planned stops) per equipment per production day (start_utc + 9h - 6h); only days with at least one downtime record; virtual equipment excluded",
+    "aggregation": "SUM of planned stop minutes per equipment per production day"
+   },
+   "question": "What were the planned operating minutes of EQ01 on production day 2026-09-03?",
+   "gold_sql": "select planned_minutes from mfg.equipment_availability where equip_id = 'EQ01' and prod_date = date '2026-09-03'",
+   "gold_result": [
+    [
+     "1440"
+    ]
+   ]
+  },
+  {
+   "qid": "Q37",
+   "pipeline": "M02",
+   "column": "unplanned_downtime_min",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "equipment_availability",
+   "gold": {
+    "source_tables": [
+     "raw_downtime",
+     "raw_equipment"
+    ],
+    "source_columns": [
+     "raw_downtime.end_utc",
+     "raw_downtime.equip_id",
+     "raw_downtime.is_planned",
+     "raw_downtime.start_utc",
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual"
+    ],
+    "transformation": "minutes between start_utc and end_utc of stops with is_planned = false, by production day (start_utc + 9h - 6h); virtual equipment excluded",
+    "aggregation": "SUM per equipment per production day"
+   },
+   "question": "How many minutes of unplanned downtime did EQ05 have in September 2026 production days?",
+   "gold_sql": "select sum(unplanned_downtime_min) from mfg.equipment_availability where equip_id = 'EQ05' and prod_date between date '2026-09-01' and date '2026-09-30'",
+   "gold_result": [
+    [
+     "315"
+    ]
+   ]
+  },
+  {
+   "qid": "Q38",
+   "pipeline": "M02",
+   "column": "failure_count",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "equipment_availability",
+   "gold": {
+    "source_tables": [
+     "raw_downtime",
+     "raw_equipment"
+    ],
+    "source_columns": [
+     "raw_downtime.equip_id",
+     "raw_downtime.is_planned",
+     "raw_downtime.start_utc",
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual"
+    ],
+    "transformation": "stops with is_planned = false, by production day (start_utc + 9h - 6h); virtual equipment excluded",
+    "aggregation": "COUNT(*) FILTER (not planned) per equipment per production day"
+   },
+   "question": "How many unplanned stops did all equipment have in total in September 2026 production days?",
+   "gold_sql": "select sum(failure_count) from mfg.equipment_availability where prod_date between date '2026-09-01' and date '2026-09-30'",
+   "gold_result": [
+    [
+     "154"
+    ]
+   ]
+  },
+  {
+   "qid": "Q39",
+   "pipeline": "M02",
+   "column": "availability_ratio",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "equipment_availability",
+   "gold": {
+    "source_tables": [
+     "raw_downtime",
+     "raw_equipment"
+    ],
+    "source_columns": [
+     "raw_downtime.end_utc",
+     "raw_downtime.equip_id",
+     "raw_downtime.is_planned",
+     "raw_downtime.start_utc",
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual"
+    ],
+    "transformation": "(1440 - planned stop min - unplanned downtime min) / (1440 - planned stop min), rounded to 4 decimals; only days with at least one downtime record; virtual equipment excluded",
+    "aggregation": "SUM of planned and unplanned minutes per equipment per production day"
+   },
+   "question": "What was the average daily availability of EQ07? Round to 4 decimals.",
+   "gold_sql": "select round(avg(availability_ratio), 4) from mfg.equipment_availability where equip_id = 'EQ07'",
+   "gold_result": [
+    [
+     "0.9754"
+    ]
+   ]
+  },
+  {
+   "qid": "Q40",
+   "pipeline": "M03",
+   "column": "scrap_units",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "defect_pareto",
+   "gold": {
+    "source_tables": [
+     "raw_defects",
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_defects.defect_code",
+     "raw_defects.disposition",
+     "raw_defects.event_id",
+     "raw_defects.qty",
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.event_id",
+     "raw_prod_events.run_mode"
+    ],
+    "transformation": "defects joined to production events on event_id; only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false); disposition = 'scrap'",
+    "aggregation": "SUM(qty) per defect_code"
+   },
+   "question": "Which defect code has the most scrapped units? Return the code and the number of units.",
+   "gold_sql": "select defect_code, scrap_units from mfg.defect_pareto order by scrap_units desc limit 1",
+   "gold_result": [
+    [
+     "D01",
+     "906"
+    ]
+   ]
+  },
+  {
+   "qid": "Q41",
+   "pipeline": "M03",
+   "column": "rework_units",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "defect_pareto",
+   "gold": {
+    "source_tables": [
+     "raw_defects",
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_defects.defect_code",
+     "raw_defects.disposition",
+     "raw_defects.event_id",
+     "raw_defects.qty",
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.event_id",
+     "raw_prod_events.run_mode"
+    ],
+    "transformation": "defects joined to production events on event_id; only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false); disposition = 'rework'",
+    "aggregation": "SUM(qty) per defect_code"
+   },
+   "question": "How many units were sent to rework for defect code D01?",
+   "gold_sql": "select rework_units from mfg.defect_pareto where defect_code = 'D01'",
+   "gold_result": [
+    [
+     "631"
+    ]
+   ]
+  },
+  {
+   "qid": "Q42",
+   "pipeline": "M03",
+   "column": "defect_rate_ppm",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "defect_pareto",
+   "gold": {
+    "source_tables": [
+     "raw_defects",
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_defects.defect_code",
+     "raw_defects.disposition",
+     "raw_defects.event_id",
+     "raw_defects.qty",
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.event_id",
+     "raw_prod_events.good_qty",
+     "raw_prod_events.ng_qty",
+     "raw_prod_events.run_mode"
+    ],
+    "transformation": "scrap units of the code / total produced units (good + ng over PROD events on non-virtual equipment) x 1,000,000, rounded to 1 decimal",
+    "aggregation": "SUM(qty) per defect_code; SUM(good_qty + ng_qty) overall"
+   },
+   "question": "What is the scrap rate in ppm for defect code D02?",
+   "gold_sql": "select defect_rate_ppm from mfg.defect_pareto where defect_code = 'D02'",
+   "gold_result": [
+    [
+     "6088.1"
+    ]
+   ]
+  },
+  {
+   "qid": "Q43",
+   "pipeline": "M03",
+   "column": "pareto_rank",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "defect_pareto",
+   "gold": {
+    "source_tables": [
+     "raw_defects",
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_defects.defect_code",
+     "raw_defects.disposition",
+     "raw_defects.event_id",
+     "raw_defects.qty",
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.event_id",
+     "raw_prod_events.run_mode"
+    ],
+    "transformation": "rank of the defect code by scrap units descending (1 = most scrap)",
+    "aggregation": "SUM(qty) per defect_code, then ranking"
+   },
+   "question": "Which defect code ranks third by scrapped units?",
+   "gold_sql": "select defect_code from mfg.defect_pareto where pareto_rank = 3",
+   "gold_result": [
+    [
+     "D03"
+    ]
+   ]
+  },
+  {
+   "qid": "Q44",
+   "pipeline": "M03",
+   "column": "cumulative_share",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "defect_pareto",
+   "gold": {
+    "source_tables": [
+     "raw_defects",
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_defects.defect_code",
+     "raw_defects.disposition",
+     "raw_defects.event_id",
+     "raw_defects.qty",
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.event_id",
+     "raw_prod_events.run_mode"
+    ],
+    "transformation": "running total of scrap units in rank order divided by total scrap units, rounded to 4 decimals",
+    "aggregation": "SUM(qty) per defect_code, then running SUM"
+   },
+   "question": "What is the smallest number of defect codes that together account for at least 80% of scrapped units?",
+   "gold_sql": "select min(pareto_rank) from mfg.defect_pareto where cumulative_share >= 0.8",
+   "gold_result": [
+    [
+     "4"
+    ]
+   ]
+  },
+  {
+   "qid": "Q45",
+   "pipeline": "M04",
+   "column": "consumed_kg",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "material_consumption",
+   "gold": {
+    "source_tables": [
+     "raw_material_usage",
+     "raw_products",
+     "raw_work_orders"
+    ],
+    "source_columns": [
+     "raw_material_usage.used_g",
+     "raw_material_usage.work_order",
+     "raw_products.product_code",
+     "raw_work_orders.product_code",
+     "raw_work_orders.work_order"
+    ],
+    "transformation": "used_g / 1000 (grams to kilograms); work orders joined to products",
+    "aggregation": "SUM(used_g) per work order"
+   },
+   "question": "How many kilograms of material did work order WO0010 consume?",
+   "gold_sql": "select consumed_kg from mfg.material_consumption where work_order = 'WO0010'",
+   "gold_result": [
+    [
+     "3632.0"
+    ]
+   ]
+  },
+  {
+   "qid": "Q46",
+   "pipeline": "M04",
+   "column": "lots_used",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "material_consumption",
+   "gold": {
+    "source_tables": [
+     "raw_material_usage",
+     "raw_products",
+     "raw_work_orders"
+    ],
+    "source_columns": [
+     "raw_material_usage.lot_id",
+     "raw_material_usage.work_order",
+     "raw_products.product_code",
+     "raw_work_orders.product_code",
+     "raw_work_orders.work_order"
+    ],
+    "transformation": "distinct material lots used by the work order",
+    "aggregation": "COUNT(DISTINCT lot_id) per work order"
+   },
+   "question": "How many work orders used more than 2 different material lots?",
+   "gold_sql": "select count(*) from mfg.material_consumption where lots_used > 2",
+   "gold_result": [
+    [
+     "28"
+    ]
+   ]
+  },
+  {
+   "qid": "Q47",
+   "pipeline": "M04",
+   "column": "theoretical_kg",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "material_consumption",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_material_usage",
+     "raw_prod_events",
+     "raw_products",
+     "raw_work_orders"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_material_usage.work_order",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.good_qty",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.work_order",
+     "raw_products.product_code",
+     "raw_products.std_weight_g",
+     "raw_work_orders.product_code",
+     "raw_work_orders.work_order"
+    ],
+    "transformation": "good units (only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false)) x product std_weight_g / 1000",
+    "aggregation": "SUM(good_qty) per work order"
+   },
+   "question": "What is the total theoretical material weight in kg of the good output of product P-200?",
+   "gold_sql": "select sum(theoretical_kg) from mfg.material_consumption where product_code = 'P-200'",
+   "gold_result": [
+    [
+     "39671.32"
+    ]
+   ]
+  },
+  {
+   "qid": "Q48",
+   "pipeline": "M04",
+   "column": "loss_ratio",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "material_consumption",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_material_usage",
+     "raw_prod_events",
+     "raw_products",
+     "raw_work_orders"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_material_usage.used_g",
+     "raw_material_usage.work_order",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.good_qty",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.work_order",
+     "raw_products.product_code",
+     "raw_products.std_weight_g",
+     "raw_work_orders.product_code",
+     "raw_work_orders.work_order"
+    ],
+    "transformation": "1 - theoretical_kg / consumed_kg, rounded to 4 decimals (theoretical = good units x std_weight_g / 1000; consumed = used_g / 1000)",
+    "aggregation": "SUM(good_qty) and SUM(used_g) per work order"
+   },
+   "question": "How many work orders have a material loss ratio above 0.5?",
+   "gold_sql": "select count(*) from mfg.material_consumption where loss_ratio > 0.5",
+   "gold_result": [
+    [
+     "47"
+    ]
+   ]
+  },
+  {
+   "qid": "Q49",
+   "pipeline": "M05",
+   "column": "shift_date",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "shift_kpi",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.ts_utc"
+    ],
+    "transformation": "local time = ts_utc + 9 hours; shift A 06-14, B 14-22, C 22-06; events before 06:00 local belong to the previous day's C shift; only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false)",
+    "aggregation": "GROUP BY key (shift_date, shift_code)"
+   },
+   "question": "On which shift date did shift C produce the most good units?",
+   "gold_sql": "select shift_date from mfg.shift_kpi where shift_code = 'C' order by good_units desc, shift_date limit 1",
+   "gold_result": [
+    [
+     "2026-09-24"
+    ]
+   ]
+  },
+  {
+   "qid": "Q50",
+   "pipeline": "M05",
+   "column": "shift_code",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "shift_kpi",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.ts_utc"
+    ],
+    "transformation": "local time = ts_utc + 9 hours; A for 06:00-14:00, B for 14:00-22:00, C for 22:00-06:00 local; only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false)",
+    "aggregation": "GROUP BY key (shift_date, shift_code)"
+   },
+   "question": "Which shift (A, B or C) produced the most good units over the whole period?",
+   "gold_sql": "select shift_code from mfg.shift_kpi group by 1 order by sum(good_units) desc limit 1",
+   "gold_result": [
+    [
+     "C"
+    ]
+   ]
+  },
+  {
+   "qid": "Q51",
+   "pipeline": "M05",
+   "column": "output_per_hour",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "shift_kpi",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.good_qty",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.ts_utc"
+    ],
+    "transformation": "good units of the shift / 8 hours, rounded to 1 decimal; shift by local time (ts_utc + 9h); only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false)",
+    "aggregation": "SUM(good_qty) per shift date and shift"
+   },
+   "question": "What was the output per hour of shift C on shift date 2026-09-12?",
+   "gold_sql": "select output_per_hour from mfg.shift_kpi where shift_code = 'C' and shift_date = date '2026-09-12'",
+   "gold_result": [
+    [
+     "94.0"
+    ]
+   ]
+  },
+  {
+   "qid": "Q52",
+   "pipeline": "M05",
+   "column": "ng_ratio",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "shift_kpi",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.good_qty",
+     "raw_prod_events.ng_qty",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.ts_utc"
+    ],
+    "transformation": "ng / (good + ng) of the shift, rounded to 4 decimals; shift by local time (ts_utc + 9h); only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false)",
+    "aggregation": "SUM(good_qty) and SUM(ng_qty) per shift date and shift"
+   },
+   "question": "What was the NG ratio of shift B on shift date 2026-09-30?",
+   "gold_sql": "select ng_ratio from mfg.shift_kpi where shift_code = 'B' and shift_date = date '2026-09-30'",
+   "gold_result": [
+    [
+     "0.0365"
+    ]
+   ]
+  },
+  {
+   "qid": "Q53",
+   "pipeline": "M06",
+   "column": "completed_qty",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "work_order_status",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events",
+     "raw_work_orders"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.good_qty",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.work_order",
+     "raw_work_orders.work_order"
+    ],
+    "transformation": "only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false); work orders left-joined, 0 when no production",
+    "aggregation": "SUM(good_qty) per work order"
+   },
+   "question": "How many good units have been completed for work order WO0042?",
+   "gold_sql": "select completed_qty from mfg.work_order_status where work_order = 'WO0042'",
+   "gold_result": [
+    [
+     "1102"
+    ]
+   ]
+  },
+  {
+   "qid": "Q54",
+   "pipeline": "M06",
+   "column": "remaining_qty",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "work_order_status",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events",
+     "raw_work_orders"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.good_qty",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.work_order",
+     "raw_work_orders.planned_qty",
+     "raw_work_orders.work_order"
+    ],
+    "transformation": "GREATEST(planned_qty - completed good units, 0); only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false)",
+    "aggregation": "SUM(good_qty) per work order"
+   },
+   "question": "What is the total remaining quantity across all customer tier A work orders?",
+   "gold_sql": "select sum(remaining_qty) from mfg.work_order_status where customer_tier = 'A'",
+   "gold_result": [
+    [
+     "42121"
+    ]
+   ]
+  },
+  {
+   "qid": "Q55",
+   "pipeline": "M06",
+   "column": "completion_pct",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "work_order_status",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events",
+     "raw_work_orders"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.good_qty",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.work_order",
+     "raw_work_orders.planned_qty",
+     "raw_work_orders.work_order"
+    ],
+    "transformation": "100 x completed good units / planned_qty, rounded to 1 decimal, capped at 100; only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false)",
+    "aggregation": "SUM(good_qty) per work order"
+   },
+   "question": "How many work orders are fully complete?",
+   "gold_sql": "select count(*) from mfg.work_order_status where completion_pct >= 100",
+   "gold_result": [
+    [
+     "13"
+    ]
+   ]
+  },
+  {
+   "qid": "Q56",
+   "pipeline": "M06",
+   "column": "first_pass_yield",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "work_order_status",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events",
+     "raw_work_orders"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.good_qty",
+     "raw_prod_events.ng_qty",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.work_order",
+     "raw_work_orders.work_order"
+    ],
+    "transformation": "good / (good + ng), rounded to 4 decimals; only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false)",
+    "aggregation": "SUM(good_qty) and SUM(ng_qty) per work order"
+   },
+   "question": "What is the first-pass yield of work order WO0007?",
+   "gold_sql": "select first_pass_yield from mfg.work_order_status where work_order = 'WO0007'",
+   "gold_result": [
+    [
+     "0.9598"
+    ]
+   ]
+  },
+  {
+   "qid": "Q57",
+   "pipeline": "M06",
+   "column": "is_late",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "work_order_status",
+   "gold": {
+    "source_tables": [
+     "raw_equipment",
+     "raw_prod_events",
+     "raw_work_orders"
+    ],
+    "source_columns": [
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.good_qty",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.ts_utc",
+     "raw_prod_events.work_order",
+     "raw_work_orders.due_date",
+     "raw_work_orders.planned_qty",
+     "raw_work_orders.work_order"
+    ],
+    "transformation": "if not complete (good units < planned_qty): due_date before 2026-10-15; if complete: last production day (ts_utc + 9h - 6h) after due_date; only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false)",
+    "aggregation": "SUM(good_qty) and MAX(production day) per work order"
+   },
+   "question": "How many customer tier A work orders are late?",
+   "gold_sql": "select count(*) from mfg.work_order_status where customer_tier = 'A' and is_late",
+   "gold_result": [
+    [
+     "28"
+    ]
+   ]
+  },
+  {
+   "qid": "Q58",
+   "pipeline": "M07",
+   "column": "lots_received",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "supplier_quality",
+   "gold": {
+    "source_tables": [
+     "raw_material_lots"
+    ],
+    "source_columns": [
+     "raw_material_lots.supplier_id"
+    ],
+    "transformation": "material lot rows per supplier",
+    "aggregation": "COUNT(*) per supplier"
+   },
+   "question": "How many material lots did supplier S02 deliver?",
+   "gold_sql": "select lots_received from mfg.supplier_quality where supplier_id = 'S02'",
+   "gold_result": [
+    [
+     "12"
+    ]
+   ]
+  },
+  {
+   "qid": "Q59",
+   "pipeline": "M07",
+   "column": "avg_lot_weight_kg",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "supplier_quality",
+   "gold": {
+    "source_tables": [
+     "raw_material_lots"
+    ],
+    "source_columns": [
+     "raw_material_lots.supplier_id",
+     "raw_material_lots.weight_g"
+    ],
+    "transformation": "weight_g / 1000 (grams to kilograms), rounded to 1 decimal",
+    "aggregation": "AVG(weight_g) per supplier"
+   },
+   "question": "What is the average lot weight in kg delivered by supplier S03?",
+   "gold_sql": "select avg_lot_weight_kg from mfg.supplier_quality where supplier_id = 'S03'",
+   "gold_result": [
+    [
+     "798.6"
+    ]
+   ]
+  },
+  {
+   "qid": "Q60",
+   "pipeline": "M07",
+   "column": "scrap_per_ton",
+   "data": "synthetic",
+   "schema": "mfg",
+   "target_table": "supplier_quality",
+   "gold": {
+    "source_tables": [
+     "raw_defects",
+     "raw_equipment",
+     "raw_material_lots",
+     "raw_material_usage",
+     "raw_prod_events"
+    ],
+    "source_columns": [
+     "raw_defects.disposition",
+     "raw_defects.event_id",
+     "raw_defects.qty",
+     "raw_equipment.equip_id",
+     "raw_equipment.is_virtual",
+     "raw_material_lots.lot_id",
+     "raw_material_lots.supplier_id",
+     "raw_material_lots.weight_g",
+     "raw_material_usage.lot_id",
+     "raw_material_usage.used_g",
+     "raw_material_usage.work_order",
+     "raw_prod_events.equip_id",
+     "raw_prod_events.event_id",
+     "raw_prod_events.run_mode",
+     "raw_prod_events.work_order"
+    ],
+    "transformation": "scrap units of each work order (disposition = 'scrap', only run_mode = 'PROD' events on non-virtual equipment (is_virtual = false)) attributed to suppliers by their share of used_g in that work order, divided by the supplier's received weight in tonnes (weight_g / 1e6), rounded to 2 decimals",
+    "aggregation": "SUM of scrap per work order; SUM of attributed scrap per supplier; SUM(weight_g) per supplier"
+   },
+   "question": "Which supplier has the highest scrap per tonne of received material? Return the supplier and the value.",
+   "gold_sql": "select supplier_id, scrap_per_ton from mfg.supplier_quality order by scrap_per_ton desc limit 1",
+   "gold_result": [
+    [
+     "S04",
+     "104.85"
+    ]
+   ]
+  }
+ ]
+}

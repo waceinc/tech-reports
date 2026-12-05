@@ -1,0 +1,1004 @@
+{
+ "exposure": {
+  "v1|a": {
+   "full": 12,
+   "n": 20,
+   "missing": 8,
+   "mean_exposed": 8.0
+  },
+  "v1|b": {
+   "full": 20,
+   "n": 20,
+   "missing": 0,
+   "mean_exposed": 11.1
+  },
+  "v1|c": {
+   "full": 20,
+   "n": 20,
+   "missing": 0,
+   "mean_exposed": 11.1
+  },
+  "v2|a": {
+   "full": 12,
+   "n": 20,
+   "missing": 9,
+   "mean_exposed": 8.0
+  },
+  "v2|b": {
+   "full": 20,
+   "n": 20,
+   "missing": 0,
+   "mean_exposed": 11.1
+  },
+  "v2|c": {
+   "full": 20,
+   "n": 20,
+   "missing": 0,
+   "mean_exposed": 11.1
+  }
+ },
+ "plan": {
+  "spark|v1|a|all": {
+   "n": 60,
+   "success": 0.533,
+   "retry": 30,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": null,
+   "in_tok": 60845,
+   "usd": 0,
+   "parse_fail": 4
+  },
+  "spark|v1|a|changed": {
+   "n": 24,
+   "success": 0.75,
+   "retry": 7,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": null,
+   "in_tok": 20848,
+   "usd": 0,
+   "parse_fail": 2
+  },
+  "spark|v1|a|same": {
+   "n": 36,
+   "success": 0.389,
+   "retry": 23,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": null,
+   "in_tok": 39997,
+   "usd": 0,
+   "parse_fail": 2
+  },
+  "spark|v1|b|all": {
+   "n": 60,
+   "success": 0.9,
+   "retry": 14,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": null,
+   "in_tok": 59097,
+   "usd": 0,
+   "parse_fail": 2
+  },
+  "spark|v1|b|changed": {
+   "n": 24,
+   "success": 0.875,
+   "retry": 3,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": null,
+   "in_tok": 22889,
+   "usd": 0,
+   "parse_fail": 1
+  },
+  "spark|v1|b|same": {
+   "n": 36,
+   "success": 0.917,
+   "retry": 11,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": null,
+   "in_tok": 36208,
+   "usd": 0,
+   "parse_fail": 1
+  },
+  "spark|v2|a|all": {
+   "n": 60,
+   "success": 0.567,
+   "retry": 32,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": 0,
+   "in_tok": 62386,
+   "usd": 0,
+   "parse_fail": 5
+  },
+  "spark|v2|a|changed": {
+   "n": 24,
+   "success": 0.75,
+   "retry": 7,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": 0,
+   "in_tok": 21130,
+   "usd": 0,
+   "parse_fail": 0
+  },
+  "spark|v2|a|same": {
+   "n": 36,
+   "success": 0.444,
+   "retry": 25,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": 0,
+   "in_tok": 41256,
+   "usd": 0,
+   "parse_fail": 5
+  },
+  "spark|v2|b|all": {
+   "n": 60,
+   "success": 0.85,
+   "retry": 17,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": 0,
+   "in_tok": 63540,
+   "usd": 0,
+   "parse_fail": 3
+  },
+  "spark|v2|b|changed": {
+   "n": 24,
+   "success": 0.792,
+   "retry": 5,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": 0,
+   "in_tok": 24659,
+   "usd": 0,
+   "parse_fail": 2
+  },
+  "spark|v2|b|same": {
+   "n": 36,
+   "success": 0.889,
+   "retry": 12,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": 0,
+   "in_tok": 38881,
+   "usd": 0,
+   "parse_fail": 1
+  },
+  "claude|v1|a|all": {
+   "n": 60,
+   "success": 0.55,
+   "retry": 16,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": null,
+   "in_tok": 113531,
+   "usd": 0.345,
+   "parse_fail": 0
+  },
+  "claude|v1|a|changed": {
+   "n": 24,
+   "success": 0.75,
+   "retry": 2,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": null,
+   "in_tok": 38629,
+   "usd": 0.104,
+   "parse_fail": 0
+  },
+  "claude|v1|a|same": {
+   "n": 36,
+   "success": 0.417,
+   "retry": 14,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": null,
+   "in_tok": 74902,
+   "usd": 0.241,
+   "parse_fail": 0
+  },
+  "claude|v1|b|all": {
+   "n": 60,
+   "success": 0.95,
+   "retry": 1,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": null,
+   "in_tok": 102130,
+   "usd": 0.244,
+   "parse_fail": 0
+  },
+  "claude|v1|b|changed": {
+   "n": 24,
+   "success": 0.875,
+   "retry": 0,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": null,
+   "in_tok": 42105,
+   "usd": 0.095,
+   "parse_fail": 0
+  },
+  "claude|v1|b|same": {
+   "n": 36,
+   "success": 1.0,
+   "retry": 1,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": null,
+   "in_tok": 60025,
+   "usd": 0.149,
+   "parse_fail": 0
+  },
+  "claude|v2|a|all": {
+   "n": 60,
+   "success": 0.6,
+   "retry": 15,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": 0,
+   "in_tok": 112965,
+   "usd": 0.308,
+   "parse_fail": 0
+  },
+  "claude|v2|a|changed": {
+   "n": 24,
+   "success": 0.75,
+   "retry": 3,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": 0,
+   "in_tok": 40860,
+   "usd": 0.111,
+   "parse_fail": 0
+  },
+  "claude|v2|a|same": {
+   "n": 36,
+   "success": 0.5,
+   "retry": 12,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": 0,
+   "in_tok": 72105,
+   "usd": 0.197,
+   "parse_fail": 0
+  },
+  "claude|v2|b|all": {
+   "n": 60,
+   "success": 1.0,
+   "retry": 0,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": 0,
+   "in_tok": 100785,
+   "usd": 0.223,
+   "parse_fail": 0
+  },
+  "claude|v2|b|changed": {
+   "n": 24,
+   "success": 1.0,
+   "retry": 0,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": 0,
+   "in_tok": 42468,
+   "usd": 0.106,
+   "parse_fail": 0
+  },
+  "claude|v2|b|same": {
+   "n": 36,
+   "success": 1.0,
+   "retry": 0,
+   "not_given": 0,
+   "unknown": 0,
+   "old_name": 0,
+   "in_tok": 58317,
+   "usd": 0.117,
+   "parse_fail": 0
+  }
+ },
+ "paired": {
+  "spark|v1|b-a|all": {
+   "n_flows": 20,
+   "diff": 0.367,
+   "ci95": [
+    0.15,
+    0.6
+   ]
+  },
+  "spark|v1|b-a|changed": {
+   "n_flows": 8,
+   "diff": 0.125,
+   "ci95": [
+    -0.083,
+    0.417
+   ]
+  },
+  "spark|v1|b-a|same": {
+   "n_flows": 12,
+   "diff": 0.528,
+   "ci95": [
+    0.25,
+    0.806
+   ]
+  },
+  "spark|v2|b-a|all": {
+   "n_flows": 20,
+   "diff": 0.283,
+   "ci95": [
+    0.033,
+    0.533
+   ]
+  },
+  "spark|v2|b-a|changed": {
+   "n_flows": 8,
+   "diff": 0.042,
+   "ci95": [
+    -0.375,
+    0.5
+   ]
+  },
+  "spark|v2|b-a|same": {
+   "n_flows": 12,
+   "diff": 0.444,
+   "ci95": [
+    0.194,
+    0.722
+   ]
+  },
+  "claude|v1|b-a|all": {
+   "n_flows": 20,
+   "diff": 0.4,
+   "ci95": [
+    0.2,
+    0.6
+   ]
+  },
+  "claude|v1|b-a|changed": {
+   "n_flows": 8,
+   "diff": 0.125,
+   "ci95": [
+    0.0,
+    0.375
+   ]
+  },
+  "claude|v1|b-a|same": {
+   "n_flows": 12,
+   "diff": 0.583,
+   "ci95": [
+    0.333,
+    0.833
+   ]
+  },
+  "claude|v2|b-a|all": {
+   "n_flows": 20,
+   "diff": 0.4,
+   "ci95": [
+    0.2,
+    0.6
+   ]
+  },
+  "claude|v2|b-a|changed": {
+   "n_flows": 8,
+   "diff": 0.25,
+   "ci95": [
+    0.0,
+    0.625
+   ]
+  },
+  "claude|v2|b-a|same": {
+   "n_flows": 12,
+   "diff": 0.5,
+   "ci95": [
+    0.25,
+    0.75
+   ]
+  }
+ },
+ "fail": {
+  "spark": {
+   "v1|F03|a": [
+    [
+     1,
+     "step 2 (edge_registration_code_create): 409 approve_revision is not the revision shown in GET /edge/status"
+    ],
+    [
+     2,
+     "step 2 (edge_registration_code_create): 409 approve_revision is not the revision shown in GET /edge/status"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F04|a": [
+    [
+     1,
+     "step 1 (edge_device_pause): 404 device weld-02 not found"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F05|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "step 1 (edge_device_read_list_preview): 404 device Paint-03 not found"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F06|a": [
+    [
+     1,
+     "end state not reached"
+    ]
+   ],
+   "v1|F06|b": [
+    [
+     1,
+     "step 3 (edge_device_approve): 400 reference $2.device_id: no field device_id"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F09|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F10|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F10|b": [
+    [
+     2,
+     "end state not reached"
+    ]
+   ],
+   "v1|F12|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "step 2 (package_integration_config_put): 428 if_match required (precondition)"
+    ],
+    [
+     3,
+     "step 1 (package_integration_config_get): 404 package Press Line A not found"
+    ]
+   ],
+   "v1|F14|a": [
+    [
+     2,
+     "end state not reached"
+    ]
+   ],
+   "v1|F14|b": [
+    [
+     1,
+     "end state not reached"
+    ]
+   ],
+   "v1|F15|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F16|a": [
+    [
+     2,
+     "end state not reached"
+    ]
+   ],
+   "v1|F16|b": [
+    [
+     2,
+     "step 3 (package_fix): 400 bad reference $2.items[message*missing semanticId]"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F17|a": [
+    [
+     1,
+     "step 1 (package_aid_create): 404 package Compressor 9 not found"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F20|a": [
+    [
+     2,
+     "end state not reached"
+    ]
+   ],
+   "v2|F03|a": [
+    [
+     1,
+     "step 2 (edge_registration_code_create): 409 approve_revision is not the revision shown in GET /edge/status"
+    ],
+    [
+     2,
+     "step 2 (edge_device_read_list_preview): 400 bad reference $1.devices[0].device_id"
+    ],
+    [
+     3,
+     "step 3 (edge_registration_code_create): 409 approve_revision is not the revision shown in GET /edge/status"
+    ]
+   ],
+   "v2|F03|b": [
+    [
+     1,
+     "end state not reached"
+    ]
+   ],
+   "v2|F04|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F05|a": [
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F05|b": [
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F06|b": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F07|b": [
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F08|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "step 1 (integration_subscription_create): 422 host qms.example.com is not on the egress allowlist"
+    ]
+   ],
+   "v2|F09|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "step 2 (integration_subscription_get): 400 reference $1.events[url=https://cmms.example.com/events].subscription_id: no element with url=htt"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F10|a": [
+    [
+     1,
+     "step 1 (integration_subscription_deliveries): 404 subscription sub-erp-001 not found"
+    ],
+    [
+     2,
+     "step 1 (integration_subscription_deliveries): 404 subscription  not found"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F12|a": [
+    [
+     1,
+     "step 1 (package_hierarchy_get): 404 package Press Line A not found"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F14|b": [
+    [
+     1,
+     "end state not reached"
+    ]
+   ],
+   "v2|F15|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F15|b": [
+    [
+     2,
+     "step 2 (package_derivation_apply): 400 reference $1.plan.nameplate.ManufacturerName: no field nameplate"
+    ]
+   ],
+   "v2|F16|a": [
+    [
+     2,
+     "end state not reached"
+    ]
+   ],
+   "v2|F16|b": [
+    [
+     1,
+     "end state not reached"
+    ]
+   ],
+   "v2|F17|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ]
+  },
+  "claude": {
+   "v1|F03|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "step 2 (edge_registration_code_create): 409 approve_revision is not the revision shown in GET /edge/status"
+    ]
+   ],
+   "v1|F04|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F05|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F09|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F10|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F12|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F14|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F14|b": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F15|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v1|F17|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F03|a": [
+    [
+     1,
+     "step 2 (edge_registration_code_create): 409 approve_revision is not the revision shown in GET /edge/status"
+    ],
+    [
+     2,
+     "step 2 (edge_registration_code_create): 409 approve_revision is not the revision shown in GET /edge/status"
+    ],
+    [
+     3,
+     "step 2 (edge_registration_code_create): 409 approve_revision is not the revision shown in GET /edge/status"
+    ]
+   ],
+   "v2|F04|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F08|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F09|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F10|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F12|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F15|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ],
+   "v2|F17|a": [
+    [
+     1,
+     "end state not reached"
+    ],
+    [
+     2,
+     "end state not reached"
+    ],
+    [
+     3,
+     "end state not reached"
+    ]
+   ]
+  }
+ }
+}

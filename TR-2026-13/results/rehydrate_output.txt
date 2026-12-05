@@ -1,0 +1,10 @@
+gold.json: byte-identical to the frozen original: False; 60/60 answers equal after normalisation; differing: []
+schema js1: 3 tables, 5 views, 38 columns (what condition (a) shows)
+schema js2: 6 tables, 13 views, 112 columns (what condition (a) shows)
+schema mrr: 1 tables, 4 views, 36 columns (what condition (a) shows)
+schema attr: 3 tables, 1 views, 34 columns (what condition (a) shows)
+schema mfg: 10 tables, 7 views, 95 columns (what condition (a) shows)
+redacted SQL results: 375 byte-identical, 18 equal after normalisation, 1 different ['sql|spark|3|c|Q28']
+calls.jsonl byte-identical to the original: False
+work folder: <work>
+next: python3 <bundle>/scripts/check.py --gold <work>/work/gold.json --calls <work>/work/calls.jsonl --out <file>

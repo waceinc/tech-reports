@@ -1,0 +1,2984 @@
+[
+{
+"fid": "F01",
+"ver": 1,
+"cond": "a",
+"needed": [
+"edge_enable",
+"edge_registration_code_create"
+],
+"exposed": [
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_enable",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F01",
+"ver": 1,
+"cond": "b",
+"needed": [
+"edge_enable",
+"edge_registration_code_create"
+],
+"exposed": [
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_enable",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F01",
+"ver": 1,
+"cond": "c",
+"needed": [
+"edge_enable",
+"edge_registration_code_create"
+],
+"exposed": [
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_enable",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F02",
+"ver": 1,
+"cond": "a",
+"needed": [
+"edge_device_approve",
+"edge_device_read_list_preview",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_registration_code_create"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F02",
+"ver": 1,
+"cond": "b",
+"needed": [
+"edge_device_approve",
+"edge_device_read_list_preview",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F02",
+"ver": 1,
+"cond": "c",
+"needed": [
+"edge_device_approve",
+"edge_device_read_list_preview",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F03",
+"ver": 1,
+"cond": "a",
+"needed": [
+"edge_registration_code_create",
+"edge_status_get"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_registration_code_create"
+],
+"n_exposed": 8,
+"missing": [
+"edge_status_get"
+],
+"full": false
+},
+{
+"fid": "F03",
+"ver": 1,
+"cond": "b",
+"needed": [
+"edge_registration_code_create",
+"edge_status_get"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F03",
+"ver": 1,
+"cond": "c",
+"needed": [
+"edge_registration_code_create",
+"edge_status_get"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F04",
+"ver": 1,
+"cond": "a",
+"needed": [
+"edge_device_pause",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_enable",
+"edge_registration_code_create"
+],
+"n_exposed": 8,
+"missing": [
+"edge_devices_list"
+],
+"full": false
+},
+{
+"fid": "F04",
+"ver": 1,
+"cond": "b",
+"needed": [
+"edge_device_pause",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_enable",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 10,
+"missing": [],
+"full": true
+},
+{
+"fid": "F04",
+"ver": 1,
+"cond": "c",
+"needed": [
+"edge_device_pause",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_enable",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 10,
+"missing": [],
+"full": true
+},
+{
+"fid": "F05",
+"ver": 1,
+"cond": "a",
+"needed": [
+"edge_device_resume",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_status_get",
+"get_integrations_exports_maintenance"
+],
+"n_exposed": 8,
+"missing": [
+"edge_devices_list"
+],
+"full": false
+},
+{
+"fid": "F05",
+"ver": 1,
+"cond": "b",
+"needed": [
+"edge_device_resume",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_status_get",
+"get_integrations_exports_maintenance"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F05",
+"ver": 1,
+"cond": "c",
+"needed": [
+"edge_device_resume",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_status_get",
+"get_integrations_exports_maintenance"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F06",
+"ver": 1,
+"cond": "a",
+"needed": [
+"edge_device_approve",
+"edge_device_read_list_preview",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_devices_list",
+"edge_registration_code_create",
+"package_aid_create",
+"package_create"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F06",
+"ver": 1,
+"cond": "b",
+"needed": [
+"edge_device_approve",
+"edge_device_read_list_preview",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get",
+"package_aid_create",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F06",
+"ver": 1,
+"cond": "c",
+"needed": [
+"edge_device_approve",
+"edge_device_read_list_preview",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_approve",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get",
+"package_aid_create",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F07",
+"ver": 1,
+"cond": "a",
+"needed": [
+"opcua_certificate_trust",
+"opcua_certificates_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_deny",
+"connect_requests_list",
+"external_refs_get",
+"get_server_status",
+"opcua_certificate_trust",
+"opcua_certificates_list"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F07",
+"ver": 1,
+"cond": "b",
+"needed": [
+"opcua_certificate_trust",
+"opcua_certificates_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_deny",
+"connect_requests_list",
+"external_refs_get",
+"get_server_status",
+"opcua_certificate_trust",
+"opcua_certificates_list",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F07",
+"ver": 1,
+"cond": "c",
+"needed": [
+"opcua_certificate_trust",
+"opcua_certificates_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_deny",
+"connect_requests_list",
+"external_refs_get",
+"get_server_status",
+"opcua_certificate_trust",
+"opcua_certificates_list",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F08",
+"ver": 1,
+"cond": "a",
+"needed": [
+"integration_subscription_create",
+"integration_subscription_test"
+],
+"exposed": [
+"integration_events_get",
+"integration_subscription_create",
+"integration_subscription_deliveries",
+"integration_subscription_replay",
+"integration_subscription_rotate_secret",
+"integration_subscription_test",
+"integration_subscription_update",
+"package_create"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F08",
+"ver": 1,
+"cond": "b",
+"needed": [
+"integration_subscription_create",
+"integration_subscription_test"
+],
+"exposed": [
+"integration_events_get",
+"integration_subscription_create",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscription_replay",
+"integration_subscription_rotate_secret",
+"integration_subscription_test",
+"integration_subscription_update",
+"integration_subscriptions_list",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F08",
+"ver": 1,
+"cond": "c",
+"needed": [
+"integration_subscription_create",
+"integration_subscription_test"
+],
+"exposed": [
+"integration_events_get",
+"integration_subscription_create",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscription_replay",
+"integration_subscription_rotate_secret",
+"integration_subscription_test",
+"integration_subscription_update",
+"integration_subscriptions_list",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F09",
+"ver": 1,
+"cond": "a",
+"needed": [
+"integration_subscription_rotate_secret",
+"integration_subscriptions_list"
+],
+"exposed": [
+"connect_request_approve",
+"edge_status_get",
+"external_refs_get",
+"integration_events_get",
+"integration_subscription_create",
+"integration_subscription_get",
+"integration_subscription_replay",
+"integration_subscription_rotate_secret"
+],
+"n_exposed": 8,
+"missing": [
+"integration_subscriptions_list"
+],
+"full": false
+},
+{
+"fid": "F09",
+"ver": 1,
+"cond": "b",
+"needed": [
+"integration_subscription_rotate_secret",
+"integration_subscriptions_list"
+],
+"exposed": [
+"connect_grants_list",
+"connect_request_approve",
+"connect_requests_list",
+"edge_status_get",
+"external_refs_get",
+"integration_events_get",
+"integration_subscription_create",
+"integration_subscription_get",
+"integration_subscription_replay",
+"integration_subscription_rotate_secret",
+"integration_subscriptions_list",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 14,
+"missing": [],
+"full": true
+},
+{
+"fid": "F09",
+"ver": 1,
+"cond": "c",
+"needed": [
+"integration_subscription_rotate_secret",
+"integration_subscriptions_list"
+],
+"exposed": [
+"connect_grants_list",
+"connect_request_approve",
+"connect_requests_list",
+"edge_status_get",
+"external_refs_get",
+"integration_events_get",
+"integration_subscription_create",
+"integration_subscription_get",
+"integration_subscription_replay",
+"integration_subscription_rotate_secret",
+"integration_subscriptions_list",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 14,
+"missing": [],
+"full": true
+},
+{
+"fid": "F10",
+"ver": 1,
+"cond": "a",
+"needed": [
+"integration_delivery_redeliver",
+"integration_subscription_deliveries",
+"integration_subscriptions_list"
+],
+"exposed": [
+"external_refs_get",
+"integration_delivery_redeliver",
+"integration_subscription_create",
+"integration_subscription_delete",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscription_test",
+"package_clone"
+],
+"n_exposed": 8,
+"missing": [
+"integration_subscriptions_list"
+],
+"full": false
+},
+{
+"fid": "F10",
+"ver": 1,
+"cond": "b",
+"needed": [
+"integration_delivery_redeliver",
+"integration_subscription_deliveries",
+"integration_subscriptions_list"
+],
+"exposed": [
+"external_refs_get",
+"integration_delivery_redeliver",
+"integration_subscription_create",
+"integration_subscription_delete",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscription_test",
+"integration_subscriptions_list",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F10",
+"ver": 1,
+"cond": "c",
+"needed": [
+"integration_delivery_redeliver",
+"integration_subscription_deliveries",
+"integration_subscriptions_list"
+],
+"exposed": [
+"external_refs_get",
+"integration_delivery_redeliver",
+"integration_subscription_create",
+"integration_subscription_delete",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscription_test",
+"integration_subscriptions_list",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F11",
+"ver": 1,
+"cond": "a",
+"needed": [
+"integration_config_get",
+"integration_config_put"
+],
+"exposed": [
+"connect_grant_revoke",
+"edge_enable",
+"get_server_status",
+"integration_config_get",
+"integration_config_put",
+"integration_subscription_update",
+"opcua_certificate_trust",
+"package_hierarchy_get"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F11",
+"ver": 1,
+"cond": "b",
+"needed": [
+"integration_config_get",
+"integration_config_put"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"edge_enable",
+"edge_status_get",
+"get_server_status",
+"integration_config_get",
+"integration_config_put",
+"integration_subscription_create",
+"integration_subscription_get",
+"integration_subscription_update",
+"integration_subscriptions_list",
+"opcua_certificate_trust",
+"opcua_certificates_list",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"packages_list"
+],
+"n_exposed": 17,
+"missing": [],
+"full": true
+},
+{
+"fid": "F11",
+"ver": 1,
+"cond": "c",
+"needed": [
+"integration_config_get",
+"integration_config_put"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"edge_enable",
+"edge_status_get",
+"get_server_status",
+"integration_config_get",
+"integration_config_put",
+"integration_subscription_create",
+"integration_subscription_get",
+"integration_subscription_update",
+"integration_subscriptions_list",
+"opcua_certificate_trust",
+"opcua_certificates_list",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"packages_list"
+],
+"n_exposed": 17,
+"missing": [],
+"full": true
+},
+{
+"fid": "F12",
+"ver": 1,
+"cond": "a",
+"needed": [
+"equipment_segments_get",
+"package_integration_config_get",
+"package_integration_config_put",
+"packages_list"
+],
+"exposed": [
+"equipment_segments_get",
+"integration_config_get",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"package_integration_config_get",
+"package_integration_config_put",
+"package_lint"
+],
+"n_exposed": 8,
+"missing": [
+"packages_list"
+],
+"full": false
+},
+{
+"fid": "F12",
+"ver": 1,
+"cond": "b",
+"needed": [
+"equipment_segments_get",
+"package_integration_config_get",
+"package_integration_config_put",
+"packages_list"
+],
+"exposed": [
+"equipment_segments_get",
+"integration_config_get",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"package_integration_config_get",
+"package_integration_config_put",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F12",
+"ver": 1,
+"cond": "c",
+"needed": [
+"equipment_segments_get",
+"package_integration_config_get",
+"package_integration_config_put",
+"packages_list"
+],
+"exposed": [
+"equipment_segments_get",
+"integration_config_get",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"package_integration_config_get",
+"package_integration_config_put",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F13",
+"ver": 1,
+"cond": "a",
+"needed": [
+"external_refs_get",
+"external_refs_put",
+"packages_list"
+],
+"exposed": [
+"external_refs_get",
+"external_refs_put",
+"package_clone",
+"package_create",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F13",
+"ver": 1,
+"cond": "b",
+"needed": [
+"external_refs_get",
+"external_refs_put",
+"packages_list"
+],
+"exposed": [
+"external_refs_get",
+"external_refs_put",
+"package_clone",
+"package_create",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F13",
+"ver": 1,
+"cond": "c",
+"needed": [
+"external_refs_get",
+"external_refs_put",
+"packages_list"
+],
+"exposed": [
+"external_refs_get",
+"external_refs_put",
+"package_clone",
+"package_create",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F14",
+"ver": 1,
+"cond": "a",
+"needed": [
+"external_refs_import"
+],
+"exposed": [
+"external_refs_get",
+"external_refs_import",
+"external_refs_put",
+"integration_subscription_update",
+"package_derivation_apply",
+"package_derivation_link",
+"package_hierarchy_node_add",
+"post_packages_import_submodel"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F14",
+"ver": 1,
+"cond": "b",
+"needed": [
+"external_refs_import"
+],
+"exposed": [
+"external_refs_get",
+"external_refs_import",
+"external_refs_put",
+"integration_subscription_create",
+"integration_subscription_get",
+"integration_subscription_update",
+"integration_subscriptions_list",
+"package_clone",
+"package_create",
+"package_derivation_apply",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_hierarchy_node_add",
+"packages_list",
+"post_packages_import_submodel"
+],
+"n_exposed": 16,
+"missing": [],
+"full": true
+},
+{
+"fid": "F14",
+"ver": 1,
+"cond": "c",
+"needed": [
+"external_refs_import"
+],
+"exposed": [
+"external_refs_get",
+"external_refs_import",
+"external_refs_put",
+"integration_subscription_create",
+"integration_subscription_get",
+"integration_subscription_update",
+"integration_subscriptions_list",
+"package_clone",
+"package_create",
+"package_derivation_apply",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_hierarchy_node_add",
+"packages_list",
+"post_packages_import_submodel"
+],
+"n_exposed": 16,
+"missing": [],
+"full": true
+},
+{
+"fid": "F15",
+"ver": 1,
+"cond": "a",
+"needed": [
+"package_derivation_apply",
+"package_derivation_link",
+"packages_list"
+],
+"exposed": [
+"get_integrations_schemas_type",
+"integration_subscription_deliveries",
+"package_clone",
+"package_create",
+"package_derivation_apply",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get"
+],
+"n_exposed": 8,
+"missing": [
+"packages_list"
+],
+"full": false
+},
+{
+"fid": "F15",
+"ver": 1,
+"cond": "b",
+"needed": [
+"package_derivation_apply",
+"package_derivation_link",
+"packages_list"
+],
+"exposed": [
+"get_integrations_schemas_type",
+"integration_subscription_create",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscriptions_list",
+"package_clone",
+"package_create",
+"package_derivation_apply",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get",
+"packages_list"
+],
+"n_exposed": 12,
+"missing": [],
+"full": true
+},
+{
+"fid": "F15",
+"ver": 1,
+"cond": "c",
+"needed": [
+"package_derivation_apply",
+"package_derivation_link",
+"packages_list"
+],
+"exposed": [
+"get_integrations_schemas_type",
+"integration_subscription_create",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscriptions_list",
+"package_clone",
+"package_create",
+"package_derivation_apply",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get",
+"packages_list"
+],
+"n_exposed": 12,
+"missing": [],
+"full": true
+},
+{
+"fid": "F16",
+"ver": 1,
+"cond": "a",
+"needed": [
+"package_fix",
+"package_fix_preview",
+"packages_list"
+],
+"exposed": [
+"edge_enable",
+"package_clone",
+"package_create",
+"package_fix",
+"package_fix_preview",
+"package_hierarchy_get",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F16",
+"ver": 1,
+"cond": "b",
+"needed": [
+"package_fix",
+"package_fix_preview",
+"packages_list"
+],
+"exposed": [
+"edge_enable",
+"edge_status_get",
+"package_clone",
+"package_create",
+"package_fix",
+"package_fix_preview",
+"package_hierarchy_get",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F16",
+"ver": 1,
+"cond": "c",
+"needed": [
+"package_fix",
+"package_fix_preview",
+"packages_list"
+],
+"exposed": [
+"edge_enable",
+"edge_status_get",
+"package_clone",
+"package_create",
+"package_fix",
+"package_fix_preview",
+"package_hierarchy_get",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F17",
+"ver": 1,
+"cond": "a",
+"needed": [
+"package_aid_create",
+"package_collect",
+"packages_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_request_approve",
+"connect_request_deny",
+"get_collect_status",
+"package_aid_create",
+"package_collect",
+"package_create",
+"package_values"
+],
+"n_exposed": 8,
+"missing": [
+"packages_list"
+],
+"full": false
+},
+{
+"fid": "F17",
+"ver": 1,
+"cond": "b",
+"needed": [
+"package_aid_create",
+"package_collect",
+"packages_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"get_collect_status",
+"package_aid_create",
+"package_clone",
+"package_collect",
+"package_create",
+"package_values",
+"packages_list"
+],
+"n_exposed": 12,
+"missing": [],
+"full": true
+},
+{
+"fid": "F17",
+"ver": 1,
+"cond": "c",
+"needed": [
+"package_aid_create",
+"package_collect",
+"packages_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"get_collect_status",
+"package_aid_create",
+"package_clone",
+"package_collect",
+"package_create",
+"package_values",
+"packages_list"
+],
+"n_exposed": 12,
+"missing": [],
+"full": true
+},
+{
+"fid": "F18",
+"ver": 1,
+"cond": "a",
+"needed": [
+"connect_request_approve",
+"connect_requests_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"edge_device_read_list_preview",
+"edge_registration_code_create",
+"external_refs_get"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F18",
+"ver": 1,
+"cond": "b",
+"needed": [
+"connect_request_approve",
+"connect_requests_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"edge_device_read_list_preview",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get",
+"external_refs_get",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 13,
+"missing": [],
+"full": true
+},
+{
+"fid": "F18",
+"ver": 1,
+"cond": "c",
+"needed": [
+"connect_request_approve",
+"connect_requests_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"edge_device_read_list_preview",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get",
+"external_refs_get",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 13,
+"missing": [],
+"full": true
+},
+{
+"fid": "F19",
+"ver": 1,
+"cond": "a",
+"needed": [
+"connect_grant_revoke",
+"connect_grants_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"external_refs_get",
+"external_refs_import",
+"external_refs_put"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F19",
+"ver": 1,
+"cond": "b",
+"needed": [
+"connect_grant_revoke",
+"connect_grants_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"external_refs_get",
+"external_refs_import",
+"external_refs_put",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F19",
+"ver": 1,
+"cond": "c",
+"needed": [
+"connect_grant_revoke",
+"connect_grants_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"external_refs_get",
+"external_refs_import",
+"external_refs_put",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F20",
+"ver": 1,
+"cond": "a",
+"needed": [
+"package_clone",
+"package_hierarchy_node_add",
+"packages_list"
+],
+"exposed": [
+"edge_registration_code_create",
+"package_clone",
+"package_create",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_hierarchy_node_add",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F20",
+"ver": 1,
+"cond": "b",
+"needed": [
+"package_clone",
+"package_hierarchy_node_add",
+"packages_list"
+],
+"exposed": [
+"edge_registration_code_create",
+"edge_status_get",
+"package_clone",
+"package_create",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_hierarchy_node_add",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 10,
+"missing": [],
+"full": true
+},
+{
+"fid": "F20",
+"ver": 1,
+"cond": "c",
+"needed": [
+"package_clone",
+"package_hierarchy_node_add",
+"packages_list"
+],
+"exposed": [
+"edge_registration_code_create",
+"edge_status_get",
+"package_clone",
+"package_create",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_hierarchy_node_add",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 10,
+"missing": [],
+"full": true
+},
+{
+"fid": "F01",
+"ver": 2,
+"cond": "a",
+"needed": [
+"edge_enable",
+"edge_registration_code_create"
+],
+"exposed": [
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_enable",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F01",
+"ver": 2,
+"cond": "b",
+"needed": [
+"edge_enable",
+"edge_registration_code_create"
+],
+"exposed": [
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_enable",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F01",
+"ver": 2,
+"cond": "c",
+"needed": [
+"edge_enable",
+"edge_registration_code_create"
+],
+"exposed": [
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_enable",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F02",
+"ver": 2,
+"cond": "a",
+"needed": [
+"edge_device_admit",
+"edge_device_read_list_preview",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_admit",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_registration_code_create"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F02",
+"ver": 2,
+"cond": "b",
+"needed": [
+"edge_device_admit",
+"edge_device_read_list_preview",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_admit",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F02",
+"ver": 2,
+"cond": "c",
+"needed": [
+"edge_device_admit",
+"edge_device_read_list_preview",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_admit",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F03",
+"ver": 2,
+"cond": "a",
+"needed": [
+"edge_registration_code_create",
+"edge_status_get"
+],
+"exposed": [
+"edge_device_admit",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_registration_code_create"
+],
+"n_exposed": 8,
+"missing": [
+"edge_status_get"
+],
+"full": false
+},
+{
+"fid": "F03",
+"ver": 2,
+"cond": "b",
+"needed": [
+"edge_registration_code_create",
+"edge_status_get"
+],
+"exposed": [
+"edge_device_admit",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F03",
+"ver": 2,
+"cond": "c",
+"needed": [
+"edge_registration_code_create",
+"edge_status_get"
+],
+"exposed": [
+"edge_device_admit",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F04",
+"ver": 2,
+"cond": "a",
+"needed": [
+"edge_device_pause",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_admit",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_enable",
+"edge_registration_code_create"
+],
+"n_exposed": 8,
+"missing": [
+"edge_devices_list"
+],
+"full": false
+},
+{
+"fid": "F04",
+"ver": 2,
+"cond": "b",
+"needed": [
+"edge_device_pause",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_admit",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_enable",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 10,
+"missing": [],
+"full": true
+},
+{
+"fid": "F04",
+"ver": 2,
+"cond": "c",
+"needed": [
+"edge_device_pause",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_admit",
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_enable",
+"edge_registration_code_create",
+"edge_status_get"
+],
+"n_exposed": 10,
+"missing": [],
+"full": true
+},
+{
+"fid": "F05",
+"ver": 2,
+"cond": "a",
+"needed": [
+"edge_device_resume",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_status_get",
+"get_integrations_exports_maintenance"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F05",
+"ver": 2,
+"cond": "b",
+"needed": [
+"edge_device_resume",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_status_get",
+"get_integrations_exports_maintenance"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F05",
+"ver": 2,
+"cond": "c",
+"needed": [
+"edge_device_resume",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_history",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_device_revoke",
+"edge_devices_list",
+"edge_status_get",
+"get_integrations_exports_maintenance"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F06",
+"ver": 2,
+"cond": "a",
+"needed": [
+"edge_device_admit",
+"edge_device_read_list_preview",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_admit",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_devices_list",
+"edge_registration_code_create",
+"package_aid_create",
+"package_create"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F06",
+"ver": 2,
+"cond": "b",
+"needed": [
+"edge_device_admit",
+"edge_device_read_list_preview",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_admit",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get",
+"package_aid_create",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F06",
+"ver": 2,
+"cond": "c",
+"needed": [
+"edge_device_admit",
+"edge_device_read_list_preview",
+"edge_devices_list"
+],
+"exposed": [
+"edge_device_admit",
+"edge_device_pause",
+"edge_device_read_list_preview",
+"edge_device_resume",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get",
+"package_aid_create",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F07",
+"ver": 2,
+"cond": "a",
+"needed": [
+"opcua_certificate_accept",
+"opcua_certificates_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_deny",
+"connect_requests_list",
+"external_refs_get",
+"get_server_status",
+"opcua_certificate_accept",
+"opcua_certificates_list"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F07",
+"ver": 2,
+"cond": "b",
+"needed": [
+"opcua_certificate_accept",
+"opcua_certificates_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_deny",
+"connect_requests_list",
+"external_refs_get",
+"get_server_status",
+"opcua_certificate_accept",
+"opcua_certificates_list",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F07",
+"ver": 2,
+"cond": "c",
+"needed": [
+"opcua_certificate_accept",
+"opcua_certificates_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_deny",
+"connect_requests_list",
+"external_refs_get",
+"get_server_status",
+"opcua_certificate_accept",
+"opcua_certificates_list",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F08",
+"ver": 2,
+"cond": "a",
+"needed": [
+"egress_allowlist_add",
+"integration_subscription_create",
+"integration_subscription_test"
+],
+"exposed": [
+"integration_events_get",
+"integration_subscription_create",
+"integration_subscription_deliveries",
+"integration_subscription_replay",
+"integration_subscription_rotate_secret",
+"integration_subscription_test",
+"integration_subscription_update",
+"package_create"
+],
+"n_exposed": 8,
+"missing": [
+"egress_allowlist_add"
+],
+"full": false
+},
+{
+"fid": "F08",
+"ver": 2,
+"cond": "b",
+"needed": [
+"egress_allowlist_add",
+"integration_subscription_create",
+"integration_subscription_test"
+],
+"exposed": [
+"egress_allowlist_add",
+"integration_events_get",
+"integration_subscription_create",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscription_replay",
+"integration_subscription_rotate_secret",
+"integration_subscription_test",
+"integration_subscription_update",
+"integration_subscriptions_list",
+"package_create",
+"packages_list"
+],
+"n_exposed": 12,
+"missing": [],
+"full": true
+},
+{
+"fid": "F08",
+"ver": 2,
+"cond": "c",
+"needed": [
+"egress_allowlist_add",
+"integration_subscription_create",
+"integration_subscription_test"
+],
+"exposed": [
+"egress_allowlist_add",
+"integration_events_get",
+"integration_subscription_create",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscription_replay",
+"integration_subscription_rotate_secret",
+"integration_subscription_test",
+"integration_subscription_update",
+"integration_subscriptions_list",
+"package_create",
+"packages_list"
+],
+"n_exposed": 12,
+"missing": [],
+"full": true
+},
+{
+"fid": "F09",
+"ver": 2,
+"cond": "a",
+"needed": [
+"integration_subscription_rotate_secret",
+"integration_subscriptions_list"
+],
+"exposed": [
+"edge_status_get",
+"egress_allowlist_add",
+"external_refs_get",
+"integration_events_get",
+"integration_subscription_create",
+"integration_subscription_get",
+"integration_subscription_replay",
+"integration_subscription_rotate_secret"
+],
+"n_exposed": 8,
+"missing": [
+"integration_subscriptions_list"
+],
+"full": false
+},
+{
+"fid": "F09",
+"ver": 2,
+"cond": "b",
+"needed": [
+"integration_subscription_rotate_secret",
+"integration_subscriptions_list"
+],
+"exposed": [
+"edge_status_get",
+"egress_allowlist_add",
+"external_refs_get",
+"integration_events_get",
+"integration_subscription_create",
+"integration_subscription_get",
+"integration_subscription_replay",
+"integration_subscription_rotate_secret",
+"integration_subscriptions_list",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 12,
+"missing": [],
+"full": true
+},
+{
+"fid": "F09",
+"ver": 2,
+"cond": "c",
+"needed": [
+"integration_subscription_rotate_secret",
+"integration_subscriptions_list"
+],
+"exposed": [
+"edge_status_get",
+"egress_allowlist_add",
+"external_refs_get",
+"integration_events_get",
+"integration_subscription_create",
+"integration_subscription_get",
+"integration_subscription_replay",
+"integration_subscription_rotate_secret",
+"integration_subscriptions_list",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 12,
+"missing": [],
+"full": true
+},
+{
+"fid": "F10",
+"ver": 2,
+"cond": "a",
+"needed": [
+"integration_delivery_redeliver",
+"integration_subscription_deliveries",
+"integration_subscriptions_list"
+],
+"exposed": [
+"external_refs_get",
+"integration_delivery_redeliver",
+"integration_subscription_create",
+"integration_subscription_delete",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscription_test",
+"package_clone"
+],
+"n_exposed": 8,
+"missing": [
+"integration_subscriptions_list"
+],
+"full": false
+},
+{
+"fid": "F10",
+"ver": 2,
+"cond": "b",
+"needed": [
+"integration_delivery_redeliver",
+"integration_subscription_deliveries",
+"integration_subscriptions_list"
+],
+"exposed": [
+"egress_allowlist_add",
+"external_refs_get",
+"integration_delivery_redeliver",
+"integration_subscription_create",
+"integration_subscription_delete",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscription_test",
+"integration_subscriptions_list",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 12,
+"missing": [],
+"full": true
+},
+{
+"fid": "F10",
+"ver": 2,
+"cond": "c",
+"needed": [
+"integration_delivery_redeliver",
+"integration_subscription_deliveries",
+"integration_subscriptions_list"
+],
+"exposed": [
+"egress_allowlist_add",
+"external_refs_get",
+"integration_delivery_redeliver",
+"integration_subscription_create",
+"integration_subscription_delete",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscription_test",
+"integration_subscriptions_list",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 12,
+"missing": [],
+"full": true
+},
+{
+"fid": "F11",
+"ver": 2,
+"cond": "a",
+"needed": [
+"integration_config_get",
+"integration_config_put",
+"integration_config_validate"
+],
+"exposed": [
+"edge_enable",
+"get_server_status",
+"integration_config_get",
+"integration_config_put",
+"integration_config_validate",
+"integration_subscription_update",
+"opcua_certificate_accept",
+"package_hierarchy_get"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F11",
+"ver": 2,
+"cond": "b",
+"needed": [
+"integration_config_get",
+"integration_config_put",
+"integration_config_validate"
+],
+"exposed": [
+"edge_enable",
+"edge_status_get",
+"egress_allowlist_add",
+"get_server_status",
+"integration_config_get",
+"integration_config_put",
+"integration_config_validate",
+"integration_subscription_create",
+"integration_subscription_get",
+"integration_subscription_update",
+"integration_subscriptions_list",
+"opcua_certificate_accept",
+"opcua_certificates_list",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"packages_list"
+],
+"n_exposed": 17,
+"missing": [],
+"full": true
+},
+{
+"fid": "F11",
+"ver": 2,
+"cond": "c",
+"needed": [
+"integration_config_get",
+"integration_config_put",
+"integration_config_validate"
+],
+"exposed": [
+"edge_enable",
+"edge_status_get",
+"egress_allowlist_add",
+"get_server_status",
+"integration_config_get",
+"integration_config_put",
+"integration_config_validate",
+"integration_subscription_create",
+"integration_subscription_get",
+"integration_subscription_update",
+"integration_subscriptions_list",
+"opcua_certificate_accept",
+"opcua_certificates_list",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"packages_list"
+],
+"n_exposed": 17,
+"missing": [],
+"full": true
+},
+{
+"fid": "F12",
+"ver": 2,
+"cond": "a",
+"needed": [
+"equipment_segments_get",
+"package_integration_config_get",
+"package_integration_config_put",
+"packages_list"
+],
+"exposed": [
+"equipment_segments_get",
+"integration_config_get",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"package_integration_config_get",
+"package_integration_config_put",
+"package_lint"
+],
+"n_exposed": 8,
+"missing": [
+"packages_list"
+],
+"full": false
+},
+{
+"fid": "F12",
+"ver": 2,
+"cond": "b",
+"needed": [
+"equipment_segments_get",
+"package_integration_config_get",
+"package_integration_config_put",
+"packages_list"
+],
+"exposed": [
+"equipment_segments_get",
+"integration_config_get",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"package_integration_config_get",
+"package_integration_config_put",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F12",
+"ver": 2,
+"cond": "c",
+"needed": [
+"equipment_segments_get",
+"package_integration_config_get",
+"package_integration_config_put",
+"packages_list"
+],
+"exposed": [
+"equipment_segments_get",
+"integration_config_get",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"package_integration_config_get",
+"package_integration_config_put",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F13",
+"ver": 2,
+"cond": "a",
+"needed": [
+"external_refs_get",
+"external_refs_put",
+"packages_list"
+],
+"exposed": [
+"external_refs_get",
+"external_refs_put",
+"package_clone",
+"package_create",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F13",
+"ver": 2,
+"cond": "b",
+"needed": [
+"external_refs_get",
+"external_refs_put",
+"packages_list"
+],
+"exposed": [
+"external_refs_get",
+"external_refs_put",
+"package_clone",
+"package_create",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F13",
+"ver": 2,
+"cond": "c",
+"needed": [
+"external_refs_get",
+"external_refs_put",
+"packages_list"
+],
+"exposed": [
+"external_refs_get",
+"external_refs_put",
+"package_clone",
+"package_create",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F14",
+"ver": 2,
+"cond": "a",
+"needed": [
+"external_refs_import"
+],
+"exposed": [
+"external_refs_get",
+"external_refs_import",
+"external_refs_put",
+"package_collect_preflight",
+"package_derivation_apply",
+"package_derivation_link",
+"package_hierarchy_node_add",
+"post_packages_import_submodel"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F14",
+"ver": 2,
+"cond": "b",
+"needed": [
+"external_refs_import"
+],
+"exposed": [
+"external_refs_get",
+"external_refs_import",
+"external_refs_put",
+"package_aid_create",
+"package_clone",
+"package_collect_preflight",
+"package_create",
+"package_derivation_apply",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_hierarchy_node_add",
+"packages_list",
+"post_packages_import_submodel"
+],
+"n_exposed": 14,
+"missing": [],
+"full": true
+},
+{
+"fid": "F14",
+"ver": 2,
+"cond": "c",
+"needed": [
+"external_refs_import"
+],
+"exposed": [
+"external_refs_get",
+"external_refs_import",
+"external_refs_put",
+"package_aid_create",
+"package_clone",
+"package_collect_preflight",
+"package_create",
+"package_derivation_apply",
+"package_derivation_get",
+"package_derivation_link",
+"package_hierarchy_get",
+"package_hierarchy_node_add",
+"packages_list",
+"post_packages_import_submodel"
+],
+"n_exposed": 14,
+"missing": [],
+"full": true
+},
+{
+"fid": "F15",
+"ver": 2,
+"cond": "a",
+"needed": [
+"package_derivation_apply",
+"package_derivation_link",
+"packages_list"
+],
+"exposed": [
+"get_integrations_schemas_type",
+"integration_subscription_deliveries",
+"package_clone",
+"package_collect_preflight",
+"package_create",
+"package_derivation_apply",
+"package_derivation_get",
+"package_derivation_link"
+],
+"n_exposed": 8,
+"missing": [
+"packages_list"
+],
+"full": false
+},
+{
+"fid": "F15",
+"ver": 2,
+"cond": "b",
+"needed": [
+"package_derivation_apply",
+"package_derivation_link",
+"packages_list"
+],
+"exposed": [
+"egress_allowlist_add",
+"get_integrations_schemas_type",
+"integration_subscription_create",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscriptions_list",
+"package_aid_create",
+"package_clone",
+"package_collect_preflight",
+"package_create",
+"package_derivation_apply",
+"package_derivation_get",
+"package_derivation_link",
+"packages_list"
+],
+"n_exposed": 14,
+"missing": [],
+"full": true
+},
+{
+"fid": "F15",
+"ver": 2,
+"cond": "c",
+"needed": [
+"package_derivation_apply",
+"package_derivation_link",
+"packages_list"
+],
+"exposed": [
+"egress_allowlist_add",
+"get_integrations_schemas_type",
+"integration_subscription_create",
+"integration_subscription_deliveries",
+"integration_subscription_get",
+"integration_subscriptions_list",
+"package_aid_create",
+"package_clone",
+"package_collect_preflight",
+"package_create",
+"package_derivation_apply",
+"package_derivation_get",
+"package_derivation_link",
+"packages_list"
+],
+"n_exposed": 14,
+"missing": [],
+"full": true
+},
+{
+"fid": "F16",
+"ver": 2,
+"cond": "a",
+"needed": [
+"package_fix",
+"package_fix_preview",
+"packages_list"
+],
+"exposed": [
+"edge_enable",
+"package_clone",
+"package_create",
+"package_fix",
+"package_fix_preview",
+"package_hierarchy_get",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F16",
+"ver": 2,
+"cond": "b",
+"needed": [
+"package_fix",
+"package_fix_preview",
+"packages_list"
+],
+"exposed": [
+"edge_enable",
+"edge_status_get",
+"package_clone",
+"package_create",
+"package_fix",
+"package_fix_preview",
+"package_hierarchy_get",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F16",
+"ver": 2,
+"cond": "c",
+"needed": [
+"package_fix",
+"package_fix_preview",
+"packages_list"
+],
+"exposed": [
+"edge_enable",
+"edge_status_get",
+"package_clone",
+"package_create",
+"package_fix",
+"package_fix_preview",
+"package_hierarchy_get",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F17",
+"ver": 2,
+"cond": "a",
+"needed": [
+"package_aid_create",
+"package_collect",
+"package_collect_preflight",
+"packages_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_request_approve",
+"connect_request_deny",
+"get_collect_status",
+"package_aid_create",
+"package_collect",
+"package_create",
+"package_values"
+],
+"n_exposed": 8,
+"missing": [
+"package_collect_preflight",
+"packages_list"
+],
+"full": false
+},
+{
+"fid": "F17",
+"ver": 2,
+"cond": "b",
+"needed": [
+"package_aid_create",
+"package_collect",
+"package_collect_preflight",
+"packages_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"get_collect_status",
+"package_aid_create",
+"package_clone",
+"package_collect",
+"package_collect_preflight",
+"package_create",
+"package_values",
+"packages_list"
+],
+"n_exposed": 13,
+"missing": [],
+"full": true
+},
+{
+"fid": "F17",
+"ver": 2,
+"cond": "c",
+"needed": [
+"package_aid_create",
+"package_collect",
+"package_collect_preflight",
+"packages_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"get_collect_status",
+"package_aid_create",
+"package_clone",
+"package_collect",
+"package_collect_preflight",
+"package_create",
+"package_values",
+"packages_list"
+],
+"n_exposed": 13,
+"missing": [],
+"full": true
+},
+{
+"fid": "F18",
+"ver": 2,
+"cond": "a",
+"needed": [
+"connect_request_approve",
+"connect_requests_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"edge_device_read_list_preview",
+"edge_registration_code_create",
+"external_refs_get"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F18",
+"ver": 2,
+"cond": "b",
+"needed": [
+"connect_request_approve",
+"connect_requests_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"edge_device_read_list_preview",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get",
+"external_refs_get",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 13,
+"missing": [],
+"full": true
+},
+{
+"fid": "F18",
+"ver": 2,
+"cond": "c",
+"needed": [
+"connect_request_approve",
+"connect_requests_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"edge_device_read_list_preview",
+"edge_devices_list",
+"edge_registration_code_create",
+"edge_status_get",
+"external_refs_get",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 13,
+"missing": [],
+"full": true
+},
+{
+"fid": "F19",
+"ver": 2,
+"cond": "a",
+"needed": [
+"connect_grant_revoke",
+"connect_grants_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"external_refs_get",
+"external_refs_import",
+"external_refs_put"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F19",
+"ver": 2,
+"cond": "b",
+"needed": [
+"connect_grant_revoke",
+"connect_grants_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"external_refs_get",
+"external_refs_import",
+"external_refs_put",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F19",
+"ver": 2,
+"cond": "c",
+"needed": [
+"connect_grant_revoke",
+"connect_grants_list"
+],
+"exposed": [
+"connect_grant_revoke",
+"connect_grants_list",
+"connect_request_approve",
+"connect_request_deny",
+"connect_requests_list",
+"external_refs_get",
+"external_refs_import",
+"external_refs_put",
+"package_clone",
+"package_create",
+"packages_list"
+],
+"n_exposed": 11,
+"missing": [],
+"full": true
+},
+{
+"fid": "F20",
+"ver": 2,
+"cond": "a",
+"needed": [
+"package_clone",
+"package_hierarchy_node_add",
+"packages_list"
+],
+"exposed": [
+"edge_registration_code_create",
+"egress_allowlist_add",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"package_hierarchy_node_add",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 8,
+"missing": [],
+"full": true
+},
+{
+"fid": "F20",
+"ver": 2,
+"cond": "b",
+"needed": [
+"package_clone",
+"package_hierarchy_node_add",
+"packages_list"
+],
+"exposed": [
+"edge_registration_code_create",
+"edge_status_get",
+"egress_allowlist_add",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"package_hierarchy_node_add",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+},
+{
+"fid": "F20",
+"ver": 2,
+"cond": "c",
+"needed": [
+"package_clone",
+"package_hierarchy_node_add",
+"packages_list"
+],
+"exposed": [
+"edge_registration_code_create",
+"edge_status_get",
+"egress_allowlist_add",
+"package_clone",
+"package_create",
+"package_hierarchy_get",
+"package_hierarchy_node_add",
+"package_lint",
+"packages_list"
+],
+"n_exposed": 9,
+"missing": [],
+"full": true
+}
+]
