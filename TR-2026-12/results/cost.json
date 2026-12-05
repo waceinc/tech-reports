@@ -1,0 +1,33 @@
+{
+ "gfm_runs_with_usage": 142,
+ "gfm_runs_without_usage_timed_out": 2,
+ "gfm_usd_per_run_mean": 0.5329,
+ "gfm_usd_per_run_median": 0.459,
+ "gfm_list_prices_usd_per_million_tokens": {
+  "input": 4,
+  "cache_write_1h": 8,
+  "cache_read": 0.2,
+  "output_incl_thinking": 20
+ },
+ "gfm_price_source": "https://platform.claude.com/docs/en/about-claude/pricing (checked 2026-12-04)",
+ "krw_per_usd": 1326,
+ "krw_per_usd_source": "Hana Bank daily FX report 2026-12-01 (2026-11-30 close)",
+ "oss_power_w_assumed": 240,
+ "oss_power_source": "NVIDIA DGX Spark hardware page: 240 W power adapter (GB10 platform); measured GPU draw during runs about 85-90 W",
+ "oss_seconds_per_run_assumed": 256,
+ "oss_seconds_source": "median seconds per run, condition A_oss",
+ "oss_kwh_per_run": 0.0171,
+ "krw_per_kwh_assumed": 111.5,
+ "krw_per_kwh_source": "KEPCO industrial (A) low-voltage winter energy charge 106.0 KRW/kWh x 1.052 (2024-10-24 increase); base charge, climate and fuel adjustments and VAT excluded",
+ "gfm_krw_per_run": 706.6,
+ "oss_krw_per_run": 1.9,
+ "per_48_runs_krw": {
+  "gfm": 33915,
+  "oss_electricity": 91
+ },
+ "per_1000_runs_krw": {
+  "gfm": 706571,
+  "oss_electricity": 1903
+ },
+ "not_included": "hardware purchase price, idle power, staff time, search-server cost (same for both)"
+}

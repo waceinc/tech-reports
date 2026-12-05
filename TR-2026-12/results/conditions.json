@@ -1,0 +1,102 @@
+{
+ "none_gfm": {
+  "model": "Claude Opus 5.5 (claude-opus-5-5)",
+  "setup": "no_tool",
+  "tool_version": "-"
+ },
+ "none_oss": {
+  "model": "qwen3.8:27b",
+  "setup": "no_tool",
+  "tool_version": "-"
+ },
+ "A_gfm": {
+  "model": "Claude Opus 5.5 (claude-opus-5-5)",
+  "setup": "search_tool",
+  "tool_version": "A"
+ },
+ "A_oss": {
+  "model": "qwen3.8:27b",
+  "setup": "search_tool",
+  "tool_version": "A"
+ },
+ "B_gfm": {
+  "model": "Claude Opus 5.5 (claude-opus-5-5)",
+  "setup": "search_tool",
+  "tool_version": "B"
+ },
+ "B_oss": {
+  "model": "qwen3.8:27b",
+  "setup": "search_tool",
+  "tool_version": "B"
+ },
+ "C_gfm": {
+  "model": "Claude Opus 5.5 (claude-opus-5-5)",
+  "setup": "search_tool",
+  "tool_version": "C"
+ },
+ "C_oss": {
+  "model": "qwen3.8:27b",
+  "setup": "search_tool",
+  "tool_version": "C"
+ },
+ "I_gfm": {
+  "model": "Claude Opus 5.5 (claude-opus-5-5)",
+  "setup": "search_tool",
+  "tool_version": "I"
+ },
+ "D_gfm": {
+  "model": "Claude Opus 5.5 (claude-opus-5-5)",
+  "setup": "search_tool",
+  "tool_version": "D"
+ },
+ "C_oss_repeat": {
+  "model": "qwen3.8:27b",
+  "setup": "search_tool",
+  "tool_version": "C"
+ },
+ "A_qwen36_35b": {
+  "model": "qwen3.6:35b-a3b (context window 65,536)",
+  "setup": "search_tool",
+  "tool_version": "A"
+ },
+ "A_qwen36_27b": {
+  "model": "qwen3.6:27b (context window 65,536)",
+  "setup": "search_tool",
+  "tool_version": "A"
+ },
+ "A_gptoss_120b": {
+  "model": "gpt-oss:120b (context window 65,536)",
+  "setup": "search_tool",
+  "tool_version": "A"
+ },
+ "A_oss_selftrain1": {
+  "model": "qwen3.8:27b + adapter, self-filtered training round 1",
+  "setup": "search_tool",
+  "tool_version": "A"
+ },
+ "A_oss_selftrain2": {
+  "model": "qwen3.8:27b + adapter, self-filtered training round 2",
+  "setup": "search_tool",
+  "tool_version": "A"
+ },
+ "D_oss": {
+  "model": "qwen3.8:27b",
+  "setup": "search_tool",
+  "tool_version": "D"
+ },
+ "D_qwen36_35b": {
+  "model": "qwen3.6:35b-a3b (thinking off, context window 131,072)",
+  "setup": "search_tool",
+  "tool_version": "D"
+ },
+ "D_qwen36_27b": {
+  "model": "qwen3.6:27b (thinking off, context window 131,072)",
+  "setup": "search_tool",
+  "tool_version": "D"
+ },
+ "D_oss_live": {
+  "model": "qwen3.8:27b",
+  "setup": "search_tool",
+  "tool_version": "D"
+ }
+}
